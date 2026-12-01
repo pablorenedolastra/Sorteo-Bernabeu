@@ -199,12 +199,24 @@ print("\nMejor score:", round(bs,2))
 # expresa de Pablo, avisado del efecto. Es la tensión que describe el comentario de PAIR_T:
 # cada partido que Pablo gana con Jorge obliga a uno más de Alberto con Víctor. La ventaja es
 # que Pablo queda casi equilibrado entre los dos, 3 con Jorge y 4 con Alberto.
+#
+# Intercambio Derbi/Clásico (1 dic 2026, pedido por Pablo): Jorge se va al Clásico y Pablo al
+# Derbi. Mismo bloque (LIGA) y mismo nivel (1), así que no mueve ninguna cuota ni ningún total:
+# los dos partidazos de Liga siguen a uno por cabeza. Lo que mueve son las parejas:
+#
+#     Pablo+Víctor 11->10    Jorge+Víctor 4->5    Alberto+Jorge 2->1    Alberto+Pablo 4->5
+#
+# Y rompe la regla 6 de score(): la semifinal de Copa (K2, Alberto + Pablo) repite ahora
+# exactamente la pareja del Derbi. Es una penalización blanda sobre un partido teórico; si
+# llega a jugarse en el Bernabéu, se arregla con un intercambio dentro del bloque EURO.
 POST = {"L8":  ["Víctor", "Jorge"],     # Villarreal: entra Jorge en lugar de Pablo
         "L16": ["Pablo", "Jorge"],      # Osasuna: Jorge entra por Alberto ...
         "L19": ["Alberto", "Víctor"],   # Levante: ... y Alberto ocupa el sitio de Jorge
         "C4":  ["Víctor", "Pablo"],     # LASK: Pablo entra por Jorge (nivelado) ...
         "C2":  ["Víctor", "Alberto"],   # Leipzig: ... Jorge salía aquí, y Alberto ocupa su sitio ...
-        "C1":  ["Jorge", "Pablo"]}      # Inter: ... y Jorge se va al Inter, de donde sale Alberto
+        "C1":  ["Jorge", "Pablo"],      # Inter: ... y Jorge se va al Inter, de donde sale Alberto
+        "L35": ["Jorge", "Víctor"],     # Clásico: Jorge entra por Pablo ...
+        "L30": ["Alberto", "Pablo"]}    # Derbi: ... y Pablo ocupa el sitio de Jorge
 for mid, who in POST.items():
     if assign[mid] != who:
         print(f"  cambio manual {mid}: {' + '.join(assign[mid])} -> {' + '.join(who)}")

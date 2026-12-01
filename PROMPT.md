@@ -8,9 +8,8 @@ Champions+Copa) y cómo se hace cada tipo de cambio. Lee también `sorteo.py`
 entero, sobre todo `LIGA_Q`, `EURO_Q`, `FIXED`, `POST` y la función `score()`.
 
 Regla que no se salta nunca: **`index.html` es un fichero generado, no se edita a
-mano.** Los totales, los porcentajes, la matriz de parejas y varias frases de las
-reglas se calculan a partir de los datos. Todo cambio se hace en los `.py` y se
-regenera con:
+mano.** Es `plantilla.html` (la app) con los datos dentro. Los cambios de reparto se
+hacen en los `.py`, los de la página en `plantilla.html`, y se regenera con:
 
     python3 sorteo.py && python3 hist2526.py && python3 build.py
 
@@ -32,9 +31,10 @@ Flujo para cada cambio que te pida:
    cuatro ecuaciones y tocarlos reoptimiza el calendario entero. Para mover parejas
    sin descolocar nada, usa un intercambio en `POST` (dos partidos del mismo bloque
    y nivel), como el de Osasuna/Levante.
-4. Abre `index.html` y comprueba de verdad que se ve bien: las dos pestañas
-   (2026/27 por defecto, 2025/26 en la segunda), los filtros por competición y
-   por persona en cada temporada, y que no hay errores en la consola.
+4. Abre `index.html` y comprueba de verdad que se ve bien: las tres pestañas
+   (Próximo, Calendario y Estadísticas, con 2025/26 dentro), el próximo partido y
+   quién tiene los abonos, el filtro por persona, y que no hay errores en la
+   consola. `?ahora=AAAA-MM-DDTHH:MM` en la URL simula otra hora.
 5. Commit con un mensaje que diga qué cambió y qué efecto tuvo en el reparto, y
    push a `main`. Pages se actualiza solo en un par de minutos.
 

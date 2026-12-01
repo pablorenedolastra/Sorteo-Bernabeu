@@ -1,12 +1,13 @@
 name: Actualizar calendario
 
 # El calendario de LaLiga se concreta jornada a jornada con unas dos semanas de
-# antelación, así que se mira todas las noches. 03:17 UTC (madrugada en Madrid);
-# el minuto no es redondo a propósito, porque los cron en punto coinciden con los
-# picos de carga de Actions y se retrasan más.
+# antelación, y a veces se retoca una hora con pocos días de margen. Se mira dos
+# veces al día: 03:17 y 13:17 UTC (madrugada y mediodía en Madrid). El minuto no es
+# redondo a propósito, porque los cron en punto coinciden con los picos de carga de
+# Actions y se retrasan más.
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 3,13 * * *"
   workflow_dispatch:
 
 # Necesario para que el job pueda commitear el index.html regenerado.

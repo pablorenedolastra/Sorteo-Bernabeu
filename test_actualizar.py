@@ -25,7 +25,7 @@ def _build_en_tmp(partidos):
     """
     import shutil, subprocess, tempfile
     with tempfile.TemporaryDirectory() as d:
-        for script in ("build.py", "hist2526.py"):
+        for script in ("build.py", "hist2526.py", "plantilla.html", "logo.svg"):
             shutil.copy(script, d)
         cal = [{k: v for k, v in m.items() if k != "asistentes"} for m in partidos]
         rep = {m["id"]: m["asistentes"] for m in partidos}
@@ -107,11 +107,13 @@ def test_aviso_en_la_web():
         return
     check("el aviso aparece en el HTML", "Partido aplazado" in html)
     check("la nota sigue apareciendo", "Estreno en casa" in html)
-    check("el aviso lleva su propia clase", 'class="nota aviso"' in html)
+    # La página se pinta en el navegador a partir del bloque de datos: el aviso tiene
+    # que llegar ahí en su propio campo (sin el emoji), que es el que se pinta en rojo.
+    check("el aviso va en su propio campo", '"aviso":"Partido aplazado"' in html)
 
     limpio, err = _build_en_tmp([_partido_de_prueba()])
-    check("sin aviso no se pinta el div",
-          limpio is not None and 'class="nota aviso"' not in limpio, err)
+    check("sin aviso el campo va vacío",
+          limpio is not None and '"aviso":""' in limpio, err)
 
     # Los partidos de 2025/26 (hist2526.json) no tienen el campo `aviso`. build.py
     # los pinta en la misma función, así que tiene que aguantarlo sin petar. Si esto

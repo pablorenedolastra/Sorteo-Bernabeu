@@ -1,446 +1,806 @@
-<!DOCTYPE html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Sorteo de los abonos del Bernabéu.">
-<title>Sorteo Bernabéu · Pablo, Víctor, Jorge y Alberto</title>
+<meta name="description" content="Sorteo de los abonos del Bernabéu: próximo partido, quién va y quién tiene los abonos.">
+<meta name="theme-color" content="#3a1b6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bernabéu">
+<title>Sorteo Bernabéu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160' role='img' aria-label='Sorteo Bernab%C3%A9u'%3E   %3Cdefs%3E     %3CclipPath id='lg-b'%3E%3Crect width='100' height='160' rx='20'/%3E%3C/clipPath%3E     %3CclipPath id='lg-m'%3E%3Cpath d='M0 0H60L68 160H0Z'/%3E%3C/clipPath%3E     %3CclipPath id='lg-w'%3E%3Cpath d='M60 0H100V160H68Z'/%3E%3C/clipPath%3E   %3C/defs%3E   %3Cg clip-path='url(%23lg-b)'%3E     %3Crect width='100' height='160' fill='%233a1b6e'/%3E     %3Cpath d='M60 0H100V160H68Z' fill='%23ffffff'/%3E   %3C/g%3E   %3Cg clip-path='url(%23lg-m)'%3E   %3Cg fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E     %3Cpath d='M44.3 31.5c-1.6-6.5 2.2-12.5 8.3-13 5.9-.4 9.6 4.6 8.7 10.2-.7 4.6-4.6 8.4-9.7 8.2-3.6-.1-6.4-2.3-7.3-5.4z'/%3E     %3Cpath d='M47.2 36.5l-.7 3.5M55.2 36.6l-.7 3.4'/%3E     %3Cpath d='M46.5 40 C44.8 40.5 39.9 42.8 36 43 C32.1 43.2 27.1 42.7 23 41.5 C18.9 40.3 13.4 36.9 11.5 36'/%3E%3Cpath d='M12.5 41.5 C14.4 42.5 19.8 45.8 24 47.5 C28.2 49.2 35.2 51.2 37.5 52 C38.3 57.3 39.2 78.7 39.5 84'/%3E%3Cpath d='M39.5 84 C39.2 86.8 38.0 94.5 37.5 101 C37.0 107.5 37.0 115.8 36.5 123 C36.0 130.2 34.8 140.5 34.5 144'/%3E%3Cpath d='M43.5 145 C43.8 141.3 44.7 130.3 45.5 123 C46.3 115.7 47.7 105.8 48.5 101 C49.3 96.2 50.2 95.2 50.5 94'/%3E%3Cpath d='M54.5 40 C56.2 40.5 61.1 42.8 65 43 C68.9 43.2 73.9 42.7 78 41.5 C82.1 40.3 87.6 36.9 89.5 36'/%3E%3Cpath d='M88.5 41.5 C86.6 42.5 81.2 45.8 77 47.5 C72.8 49.2 65.8 51.2 63.5 52 C62.7 57.3 61.8 78.7 61.5 84'/%3E%3Cpath d='M61.5 84 C61.8 86.8 63.0 94.5 63.5 101 C64.0 107.5 64.0 115.8 64.5 123 C65.0 130.2 66.2 140.5 66.5 144'/%3E%3Cpath d='M57.5 145 C57.2 141.3 56.3 130.3 55.5 123 C54.7 115.7 53.3 105.8 52.5 101 C51.7 96.2 50.8 95.2 50.5 94'/%3E     %3Cpath d='M39.5 84h22'/%3E     %3Cpath d='M39.5 84l-2 17h11l2-7 2 7h11l-2-17'/%3E     %3Cpath d='M46.5 40c1.2 3 2.6 4.4 4 4.4s2.8-1.4 4-4.4'/%3E     %3Cpath d='M11.5 36l-5.3-4.4M11.8 37.5l-6.5-1.8M12.2 39.3l-6.2 1.2M12.5 41.5l-4.6 3.2M13.3 35.2l-1.6-5.6'/%3E     %3Cpath d='M89.5 36l5.3-4.4M89.2 37.5l6.5-1.8M88.8 39.3l6.2 1.2M88.5 41.5l4.6 3.2M87.7 35.2l1.6-5.6'/%3E     %3Cpath d='M34.5 144c-2 .4-4.6 1.8-4.4 3.4h13.8l-.4-2.4M66.5 144c2 .4 4.6 1.8 4.4 3.4H57.1l.4-2.4'/%3E   %3C/g%3E   %3Ctext x='50.5' y='74' text-anchor='middle' font-family='Plus Jakarta Sans, Arial, sans-serif' font-weight='800' font-size='19' fill='%23ffffff'%3E5%3C/text%3E   %3C/g%3E   %3Cg clip-path='url(%23lg-w)'%3E   %3Cg fill='none' stroke='%233a1b6e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E     %3Cpath d='M44.3 31.5c-1.6-6.5 2.2-12.5 8.3-13 5.9-.4 9.6 4.6 8.7 10.2-.7 4.6-4.6 8.4-9.7 8.2-3.6-.1-6.4-2.3-7.3-5.4z'/%3E     %3Cpath d='M47.2 36.5l-.7 3.5M55.2 36.6l-.7 3.4'/%3E     %3Cpath d='M46.5 40 C44.8 40.5 39.9 42.8 36 43 C32.1 43.2 27.1 42.7 23 41.5 C18.9 40.3 13.4 36.9 11.5 36'/%3E%3Cpath d='M12.5 41.5 C14.4 42.5 19.8 45.8 24 47.5 C28.2 49.2 35.2 51.2 37.5 52 C38.3 57.3 39.2 78.7 39.5 84'/%3E%3Cpath d='M39.5 84 C39.2 86.8 38.0 94.5 37.5 101 C37.0 107.5 37.0 115.8 36.5 123 C36.0 130.2 34.8 140.5 34.5 144'/%3E%3Cpath d='M43.5 145 C43.8 141.3 44.7 130.3 45.5 123 C46.3 115.7 47.7 105.8 48.5 101 C49.3 96.2 50.2 95.2 50.5 94'/%3E%3Cpath d='M54.5 40 C56.2 40.5 61.1 42.8 65 43 C68.9 43.2 73.9 42.7 78 41.5 C82.1 40.3 87.6 36.9 89.5 36'/%3E%3Cpath d='M88.5 41.5 C86.6 42.5 81.2 45.8 77 47.5 C72.8 49.2 65.8 51.2 63.5 52 C62.7 57.3 61.8 78.7 61.5 84'/%3E%3Cpath d='M61.5 84 C61.8 86.8 63.0 94.5 63.5 101 C64.0 107.5 64.0 115.8 64.5 123 C65.0 130.2 66.2 140.5 66.5 144'/%3E%3Cpath d='M57.5 145 C57.2 141.3 56.3 130.3 55.5 123 C54.7 115.7 53.3 105.8 52.5 101 C51.7 96.2 50.8 95.2 50.5 94'/%3E     %3Cpath d='M39.5 84h22'/%3E     %3Cpath d='M39.5 84l-2 17h11l2-7 2 7h11l-2-17'/%3E     %3Cpath d='M46.5 40c1.2 3 2.6 4.4 4 4.4s2.8-1.4 4-4.4'/%3E     %3Cpath d='M11.5 36l-5.3-4.4M11.8 37.5l-6.5-1.8M12.2 39.3l-6.2 1.2M12.5 41.5l-4.6 3.2M13.3 35.2l-1.6-5.6'/%3E     %3Cpath d='M89.5 36l5.3-4.4M89.2 37.5l6.5-1.8M88.8 39.3l6.2 1.2M88.5 41.5l4.6 3.2M87.7 35.2l1.6-5.6'/%3E     %3Cpath d='M34.5 144c-2 .4-4.6 1.8-4.4 3.4h13.8l-.4-2.4M66.5 144c2 .4 4.6 1.8 4.4 3.4H57.1l.4-2.4'/%3E   %3C/g%3E   %3Ctext x='50.5' y='74' text-anchor='middle' font-family='Plus Jakarta Sans, Arial, sans-serif' font-weight='800' font-size='19' fill='%233a1b6e'%3E5%3C/text%3E   %3C/g%3E   %3Crect x='1' y='1' width='98' height='158' rx='19' fill='none' stroke='%233a1b6e' stroke-width='2'/%3E %3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<!--
+  ESTE FICHERO ES LA FUENTE DE index.html. build.py sustituye el marcador de datos por
+  el calendario y el reparto. No edites index.html a mano: edita esto y lanza build.py.
+-->
 <style>
-:root{color-scheme:light;
-  --bg:#f4f4f1;--surface:#fcfcfb;--line:#e2e1dc;--line2:#eeede9;
-  --ink:#0b0b0b;--ink2:#52514e;--ink3:#83817a;--warn:#a04510;
-  --s1:#104281;--s2:#2a78d6;--s3:#86b6ef;
-  --c-liga:#2a78d6;--c-champions:#eb6834;--c-copa:#1baf7a;--accent:#104281;}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
-  --bg:#111110;--surface:#1a1a19;--line:#33332f;--line2:#262624;
-  --ink:#fff;--ink2:#c3c2b7;--ink3:#8f8e85;--warn:#f0a070;
-  --s1:#184f95;--s2:#3987e5;--s3:#9ec5f4;
-  --c-liga:#3987e5;--c-champions:#d95926;--c-copa:#199e70;--accent:#9ec5f4;}}
-:root[data-theme="dark"]{color-scheme:dark;
-  --bg:#111110;--surface:#1a1a19;--line:#33332f;--line2:#262624;
-  --ink:#fff;--ink2:#c3c2b7;--ink3:#8f8e85;--warn:#f0a070;
-  --s1:#184f95;--s2:#3987e5;--s3:#9ec5f4;
-  --c-liga:#3987e5;--c-champions:#d95926;--c-copa:#199e70;--accent:#9ec5f4;}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
- font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
- -webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 72px}
-header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
-h1{font-size:28px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
-h1 span{color:var(--ink3);font-weight:600}
-.sub{color:var(--ink2);font-size:14px;margin:0;max-width:62ch}
-#tt{background:var(--surface);border:1px solid var(--line);color:var(--ink2);border-radius:999px;
- padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
-#tt:hover{border-color:var(--ink3)}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:4px}
-.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--ink3);
- font:inherit;font-weight:600;font-size:14.5px;padding:9px 4px;margin-right:18px;cursor:pointer}
-.tab:hover{color:var(--ink2)}
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-.tab .tg{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:700;letter-spacing:.05em;
- text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--line);color:var(--ink2);
- vertical-align:1px}
-.tab[aria-selected="true"] .tg{background:var(--accent);color:var(--surface)}
-section{margin-top:32px}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin:0 0 6px;font-weight:700}
-.h2sub{color:var(--ink2);font-size:13.5px;margin:0 0 14px;max-width:70ch}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
-.tile b{display:block;font-size:30px;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.tile span{color:var(--ink2);font-size:13px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.pcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
-.phead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.pname{font-weight:700;font-size:17px} .pquota{font-size:12px;color:var(--ink3)}
-.pnum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
-.pnum b{font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.pnum span{font-size:13px;color:var(--ink2)}
-.delta{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);
- color:var(--ink2);font-variant-numeric:tabular-nums}
-.blk.sep{margin-top:14px;padding-top:13px;border-top:1px solid var(--line2)}
-.blkl{display:block;font-size:12px;color:var(--ink2);margin-bottom:6px}
-.blkl b{color:var(--ink);font-variant-numeric:tabular-nums}
-.blkl i{color:var(--ink3);font-style:normal}
-.bar{display:flex;gap:2px;height:24px;min-width:30%}
-.seg{display:flex;align-items:center;justify-content:center;min-width:20px;border-radius:2px;
- font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-.seg:first-child{border-radius:4px 2px 2px 4px} .seg:last-child{border-radius:2px 4px 4px 2px}
-.seg.s1{background:var(--s1);color:#fff} .seg.s2{background:var(--s2);color:#fff}
-.seg.s3{background:var(--s3);color:#0b0b0b}
-.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:12.5px;color:var(--ink2)}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-i.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
-i.sw.s1{background:var(--s1)} i.sw.s2{background:var(--s2)} i.sw.s3{background:var(--s3)}
-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);
- border-radius:12px;overflow:hidden;font-size:14px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
-thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);
- background:var(--bg);font-weight:700;white-space:nowrap}
-tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
-.sum td{font-variant-numeric:tabular-nums}
-.ttot th,.ttot td{font-weight:700;background:var(--bg)}
-.mrow th{background:var(--bg);font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;
- color:var(--ink3);font-weight:700;padding:9px 12px}
-.c-date{white-space:nowrap;width:1%}
-.c-date .d{display:block;font-weight:600} .c-date .h{display:block;color:var(--ink3);font-size:12px}
-.c-comp{white-space:nowrap;width:1%}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff}
-.b-liga{background:var(--c-liga)} .b-champions{background:var(--c-champions)} .b-copa{background:var(--c-copa)}
-.ronda{display:block;color:var(--ink3);font-size:12px;margin-top:3px}
-.c-rival{font-weight:600}
-.nota{font-weight:400;color:var(--ink3);font-size:12px;margin-top:3px;max-width:34ch}
-.nota.aviso{color:var(--warn);font-weight:600}
-.c-niv{white-space:nowrap;width:1%}
-.niv{display:inline-block;width:26px;text-align:center;padding:2px 0;border-radius:4px;font-size:11px;font-weight:700}
-.niv.n1{background:var(--s1);color:#fff} .niv.n2{background:var(--s2);color:#fff}
-.niv.n3{background:var(--s3);color:#0b0b0b}
-.nivt{display:block;color:var(--ink3);font-size:11.5px;margin-top:3px}
-.c-who{width:1%;white-space:nowrap}
-.who{display:inline-block;padding:3px 9px;border:1px solid var(--line);border-radius:999px;
- font-size:13px;font-weight:600;margin:1px 3px 1px 0;background:var(--bg)}
-.who.ghost{color:var(--ink3);font-weight:400;font-style:italic;border-style:dashed}
-.c-seats{width:1%;text-align:center;color:var(--ink3)}
-tr.tbd .c-rival,tr.tbd .c-date{opacity:.8}
-.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-.fb{background:var(--surface);border:1px solid var(--line);color:var(--ink2);border-radius:999px;
- padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
-.fb:hover{border-color:var(--ink3)}
-.fb.on{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
-.fsep{width:1px;background:var(--line);margin:2px 5px}
-.rules{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 20px 16px}
-.rules li{margin:9px 0;color:var(--ink2)} .rules li b{color:var(--ink)}
-.matrix td{text-align:center;font-variant-numeric:tabular-nums}
-.matrix td.dash{color:var(--ink3)} .matrix td.hi{font-weight:700}
-.matrix thead th:not(:first-child){text-align:center}
-footer{margin-top:38px;color:var(--ink3);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
-footer a{color:var(--ink2)}
-.empty{display:none;padding:26px;text-align:center;color:var(--ink3);background:var(--surface);
- border:1px solid var(--line);border-radius:12px}
-@media(max-width:640px){.c-niv .nivt,.c-seats,thead .th-seats{display:none}
- h1{font-size:23px} .wrap{padding:20px 13px 56px} .tab{margin-right:12px;font-size:13.5px}}
-</style></head><body>
-<div class="wrap">
-<header class="top">
-  <div>
-    <h1>Sorteo Bernabéu</h1>
-    <p class="sub">Reparto de los dos abonos entre Pablo, Víctor, Jorge y Alberto.
-    Todos los partidos que el Real Madrid juega en casa.</p>
-  </div>
-  <button id="tt" aria-label="Cambiar tema">◐ Tema</button>
-</header>
-
-<div class="tabs" role="tablist">
-  <button class="tab" role="tab" aria-selected="true" data-s="2627">2026/27<span class="tg">Actual</span></button>
-  <button class="tab" role="tab" aria-selected="false" data-s="2526">2025/26<span class="tg">Cerrada</span></button>
-</div>
-
-<div class="season" id="s2627" >
-<section>
-  <h2>Resumen</h2>
-  <div class="tiles">
-    <div class="tile"><b>29</b><span>partidos en el Bernabéu</span></div>
-    <div class="tile"><b>57</b><span>entradas repartidas</span></div>
-    <div class="tile"><b>19</b><span>de LaLiga</span></div><div class="tile"><b>8</b><span>de Champions</span></div><div class="tile"><b>2</b><span>de Copa del Rey</span></div>
-  </div>
-</section>
-<section>
-  <h2>Reparto por persona</h2>
-  <p class="h2sub">LaLiga se equilibra por niveles consigo misma. Champions y Copa van en bloque aparte, repartidos por cuota total. Ya se celebró el sorteo de la fase liga, así que los cuatro partidos de Champions con rival conocido tienen su nivel de verdad y están nivelados: los dos partidazos, Inter y Leipzig, van a uno por cabeza. Las eliminatorias siguen con nivel provisional hasta que se sepa el cruce.</p>
-  <div class="grid2">
-      <div class="pcard">
-        <div class="phead"><span class="pname">Pablo</span><span class="pquota">paga 1/3</span></div>
-        <div class="pnum"><b>18</b><span>entradas · 31.6%</span>
-          <span class="delta">-1.0 vs cuota</span></div>
-        <div class="blk"><span class="blkl">LaLiga <b>11</b></span><div class="bar" style="width:91.7%"><span class="seg s1" style="flex:1"><b>1</b></span><span class="seg s2" style="flex:3"><b>3</b></span><span class="seg s3" style="flex:7"><b>7</b></span></div></div>
-        <div class="blk sep"><span class="blkl">Champions + Copa <b>7</b> <i>· eliminatorias con nivel provisional</i></span>
-          <div class="bar" style="width:100.0%"><span class="seg s1" style="flex:1"><b>1</b></span><span class="seg s2" style="flex:4"><b>4</b></span><span class="seg s3" style="flex:2"><b>2</b></span></div></div>
-      </div>
-      <div class="pcard">
-        <div class="phead"><span class="pname">Víctor</span><span class="pquota">paga 1/3</span></div>
-        <div class="pnum"><b>19</b><span>entradas · 33.3%</span>
-          <span class="delta">±0 vs cuota</span></div>
-        <div class="blk"><span class="blkl">LaLiga <b>12</b></span><div class="bar" style="width:100.0%"><span class="seg s1" style="flex:1"><b>1</b></span><span class="seg s2" style="flex:4"><b>4</b></span><span class="seg s3" style="flex:7"><b>7</b></span></div></div>
-        <div class="blk sep"><span class="blkl">Champions + Copa <b>7</b> <i>· eliminatorias con nivel provisional</i></span>
-          <div class="bar" style="width:100.0%"><span class="seg s2" style="flex:5"><b>5</b></span><span class="seg s3" style="flex:2"><b>2</b></span></div></div>
-      </div>
-      <div class="pcard">
-        <div class="phead"><span class="pname">Jorge</span><span class="pquota">paga 1/6</span></div>
-        <div class="pnum"><b>10</b><span>entradas · 17.5%</span>
-          <span class="delta">+0.5 vs cuota</span></div>
-        <div class="blk"><span class="blkl">LaLiga <b>7</b></span><div class="bar" style="width:58.3%"><span class="seg s1" style="flex:1"><b>1</b></span><span class="seg s2" style="flex:3"><b>3</b></span><span class="seg s3" style="flex:3"><b>3</b></span></div></div>
-        <div class="blk sep"><span class="blkl">Champions + Copa <b>3</b> <i>· eliminatorias con nivel provisional</i></span>
-          <div class="bar" style="width:42.9%"><span class="seg s2" style="flex:3"><b>3</b></span></div></div>
-      </div>
-      <div class="pcard">
-        <div class="phead"><span class="pname">Alberto</span><span class="pquota">paga 1/6</span></div>
-        <div class="pnum"><b>10</b><span>entradas · 17.5%</span>
-          <span class="delta">+0.5 vs cuota</span></div>
-        <div class="blk"><span class="blkl">LaLiga <b>7</b></span><div class="bar" style="width:58.3%"><span class="seg s1" style="flex:1"><b>1</b></span><span class="seg s2" style="flex:2"><b>2</b></span><span class="seg s3" style="flex:4"><b>4</b></span></div></div>
-        <div class="blk sep"><span class="blkl">Champions + Copa <b>3</b> <i>· eliminatorias con nivel provisional</i></span>
-          <div class="bar" style="width:42.9%"><span class="seg s1" style="flex:1"><b>1</b></span><span class="seg s2" style="flex:2"><b>2</b></span></div></div>
-      </div>
-  </div>
-  <div class="legend"><span><i class="sw s1"></i>Nivel 1 · partidazo</span>
-    <span><i class="sw s2"></i>Nivel 2 · medio</span>
-    <span><i class="sw s3"></i>Nivel 3 · normal</span></div>
-</section>
-<section>
-  <h2>Calendario</h2>
-  <div class="filters flt">
-    <button class="fb on" data-comp="ALL">Todos</button><button class="fb" data-comp="LIGA">LaLiga</button><button class="fb" data-comp="CHAMPIONS">Champions</button><button class="fb" data-comp="COPA">Copa del Rey</button>
-    <span class="fsep"></span><button class="fb" data-who="Pablo">Pablo</button><button class="fb" data-who="Víctor">Víctor</button><button class="fb" data-who="Jorge">Jorge</button><button class="fb" data-who="Alberto">Alberto</button>
-  </div>
-  <table class="cal">
-    <thead><tr><th>Fecha</th><th>Competición</th><th>Rival</th><th>Nivel</th>
-    <th>Quién va</th><th class="th-seats">Ent.</th></tr></thead>
-    <tbody>
-<tr class="mrow"><th colspan="6" scope="colgroup">Agosto 2026</th></tr>
-<tr data-comp="LIGA" data-who="Alberto|Víctor" class="mtch"><td class="c-date"><span class="d">Mié 26 ago 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J1</span></td><td class="c-rival">Real Sociedad<div class="nota">Estreno en casa (jornada aplazada)</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Alberto</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Jorge" class="mtch"><td class="c-date"><span class="d">Dom 30 ago 2026</span><span class="h">17:00</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J3</span></td><td class="c-rival">Málaga CF<div class="nota">⚠️ Solo 1 entrada disponible</div></td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Jorge</span><span class="who ghost">— libre —</span></td><td class="c-seats">1</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Septiembre 2026</th></tr>
-<tr data-comp="CHAMPIONS" data-who="Jorge|Pablo" class="mtch"><td class="c-date"><span class="d">Mar 8 sep 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Fase liga · J1</span></td><td class="c-rival">Inter de Milán</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Jorge</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">Sáb 12 sep 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J5</span></td><td class="c-rival">Rayo Vallecano</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Octubre 2026</th></tr>
-<tr data-comp="LIGA" data-who="Víctor|Jorge" class="mtch"><td class="c-date"><span class="d">Sáb 10 oct 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J8</span></td><td class="c-rival">Villarreal CF</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Jorge|Alberto" class="mtch"><td class="c-date"><span class="d">Dom 18 oct 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J9</span></td><td class="c-rival">Sevilla FC</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Jorge</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Víctor|Alberto" class="mtch"><td class="c-date"><span class="d">Mié 21 oct 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Fase liga · J3</span></td><td class="c-rival">RB Leipzig</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Noviembre 2026</th></tr>
-<tr data-comp="LIGA" data-who="Jorge|Víctor" class="mtch"><td class="c-date"><span class="d">Sáb 21 nov 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J13</span></td><td class="c-rival">RC Celta de Vigo</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Jorge</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Víctor|Pablo" class="mtch"><td class="c-date"><span class="d">Mar 24 nov 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Fase liga · J5</span></td><td class="c-rival">PSV Eindhoven</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Alberto|Víctor" class="mtch"><td class="c-date"><span class="d">Sáb 28 nov 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J14</span></td><td class="c-rival">Deportivo Alavés</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Alberto</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Diciembre 2026</th></tr>
-<tr data-comp="LIGA" data-who="Pablo|Jorge" class="mtch"><td class="c-date"><span class="d">Dom 13 dic 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J16</span></td><td class="c-rival">CA Osasuna</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Enero 2027</th></tr>
-<tr data-comp="LIGA" data-who="Pablo|Alberto" class="mtch"><td class="c-date"><span class="d">2/3 ene 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J18</span></td><td class="c-rival">Getafe CF</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Alberto|Víctor" class="mtch"><td class="c-date"><span class="d">9/10 ene 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J19</span></td><td class="c-rival">Levante UD</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Alberto</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="COPA" data-who="Víctor|Pablo" class="mtch tbd"><td class="c-date"><span class="d">Mié 13 ene 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-copa">Copa del Rey</span><span class="ronda">Cuartos de final</span></td><td class="c-rival">Rival por determinar<div class="nota">Teórico · solo si se juega en el Bernabéu</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Provisional</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Víctor|Pablo" class="mtch"><td class="c-date"><span class="d">Mar 19 ene 2027</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Fase liga · J7</span></td><td class="c-rival">LASK</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Jorge" class="mtch"><td class="c-date"><span class="d">23/24 ene 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J21</span></td><td class="c-rival">Real Betis</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Febrero 2027</th></tr>
-<tr data-comp="LIGA" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">13/14 feb 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J24</span></td><td class="c-rival">Athletic Club</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Víctor|Jorge" class="mtch tbd"><td class="c-date"><span class="d">23/24 feb 2027</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Play-off (vuelta)</span></td><td class="c-rival">Rival por determinar<div class="nota">Condicional · solo si el Madrid acaba 9º-24º</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Provisional</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">27/28 feb 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J26</span></td><td class="c-rival">Valencia CF</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Marzo 2027</th></tr>
-<tr data-comp="COPA" data-who="Alberto|Pablo" class="mtch tbd"><td class="c-date"><span class="d">Mié 3 mar 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-copa">Copa del Rey</span><span class="ronda">Semifinal (vuelta)</span></td><td class="c-rival">Rival por determinar<div class="nota">Teórico</div></td><td class="c-niv"><span class="niv n1">N1</span><span class="nivt">Provisional</span></td><td class="c-who"><span class="who">Alberto</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Víctor|Pablo" class="mtch"><td class="c-date"><span class="d">13/14 mar 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J28</span></td><td class="c-rival">RCD Espanyol</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Víctor|Pablo" class="mtch tbd"><td class="c-date"><span class="d">16/17 mar 2027</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Octavos (vuelta)</span></td><td class="c-rival">Rival por determinar<div class="nota">Teórico</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Provisional</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Abril 2027</th></tr>
-<tr data-comp="LIGA" data-who="Alberto|Jorge" class="mtch"><td class="c-date"><span class="d">3/4 abr 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J30</span></td><td class="c-rival">Atlético de Madrid<div class="nota">DERBI 🔥</div></td><td class="c-niv"><span class="niv n1">N1</span><span class="nivt">Partidazo</span></td><td class="c-who"><span class="who">Alberto</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Víctor|Jorge" class="mtch tbd"><td class="c-date"><span class="d">6/7 o 13/14 abr 2027</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Cuartos (una de las 2)</span></td><td class="c-rival">Rival por determinar<div class="nota">Teórico</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Provisional</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Víctor|Pablo" class="mtch"><td class="c-date"><span class="d">20/22 abr 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J33</span></td><td class="c-rival">Elche CF</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Mayo 2027</th></tr>
-<tr data-comp="CHAMPIONS" data-who="Pablo|Alberto" class="mtch tbd"><td class="c-date"><span class="d">27/28 abr o 4/5 may 2027</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Semifinal (una de las 2)</span></td><td class="c-rival">Rival por determinar<div class="nota">Teórico</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Provisional</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">8/9 may 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J35</span></td><td class="c-rival">FC Barcelona<div class="nota">EL CLÁSICO 🔥</div></td><td class="c-niv"><span class="niv n1">N1</span><span class="nivt">Partidazo</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">15/16 may 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J36</span></td><td class="c-rival">Racing de Santander</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Alberto" class="mtch"><td class="c-date"><span class="d">29/30 may 2027</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J38</span></td><td class="c-rival">RC Deportivo<div class="nota">Última jornada</div></td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-    </tbody>
-  </table>
-  <div class="empty">Ningún partido con ese filtro.</div>
-</section>
-<section>
-  <h2>Tabla resumen</h2>
-  <table class="sum">
-    <thead><tr><th>Persona</th><th>Paga</th><th>Liga N1</th><th>Liga N2</th><th>Liga N3</th>
-    <th>Liga total</th><th>Champions + Copa</th><th>Total</th><th>% real</th><th>% objetivo</th></tr></thead>
-    <tbody><tr><th scope="row">Pablo</th><td>1/3</td><td>1</td><td>3</td><td>7</td><td><b>11</b></td><td>7</td><td><b>18</b></td><td>31.6%</td><td>33.3%</td></tr><tr><th scope="row">Víctor</th><td>1/3</td><td>1</td><td>4</td><td>7</td><td><b>12</b></td><td>7</td><td><b>19</b></td><td>33.3%</td><td>33.3%</td></tr><tr><th scope="row">Jorge</th><td>1/6</td><td>1</td><td>3</td><td>3</td><td><b>7</b></td><td>3</td><td><b>10</b></td><td>17.5%</td><td>16.7%</td></tr><tr><th scope="row">Alberto</th><td>1/6</td><td>1</td><td>2</td><td>4</td><td><b>7</b></td><td>3</td><td><b>10</b></td><td>17.5%</td><td>16.7%</td></tr><tr class="ttot"><th scope="row">TOTAL</th><td>1</td><td>4</td><td>12</td><td>21</td><td><b>37</b></td><td>20</td><td><b>57</b></td><td>100%</td><td>100%</td></tr></tbody>
-  </table>
-</section>
-<section>
-  <h2>Con quién te tocó ir</h2>
-  <table class="matrix">
-    <thead><tr><th></th><th>Pablo</th><th>Víctor</th><th>Jorge</th><th>Alberto</th></tr></thead>
-    <tbody><tr><th scope="row">Pablo</th><td class="dash">—</td><td class=hi>11</td><td>3</td><td>4</td></tr><tr><th scope="row">Víctor</th><td class=hi>11</td><td class="dash">—</td><td>4</td><td>4</td></tr><tr><th scope="row">Jorge</th><td>3</td><td>4</td><td class="dash">—</td><td>2</td></tr><tr><th scope="row">Alberto</th><td>4</td><td>4</td><td>2</td><td class="dash">—</td></tr></tbody>
-  </table>
-</section>
-
-</div>
-<div class="season" id="s2526" hidden>
-<section>
-  <h2>Resumen</h2>
-  <div class="tiles">
-    <div class="tile"><b>27</b><span>partidos en el Bernabéu</span></div>
-    <div class="tile"><b>53</b><span>entradas repartidas</span></div>
-    <div class="tile"><b>19</b><span>de LaLiga</span></div><div class="tile"><b>8</b><span>de Champions</span></div>
-  </div>
-</section>
-<section>
-  <h2>Reparto por persona</h2>
-  <p class="h2sub">Temporada cerrada. Así quedó el sorteo, con las notas de deudas e intercambios tal y como se apuntaron en su momento.</p>
-  <div class="grid2">
-      <div class="pcard">
-        <div class="phead"><span class="pname">Pablo</span><span class="pquota">paga 1/3</span></div>
-        <div class="pnum"><b>16</b><span>entradas · 30.2%</span>
-          <span class="delta">-1.7 vs cuota</span></div>
-        <div class="blk"><span class="blkl">LaLiga <b>10</b></span><div class="bar" style="width:100.0%"><span class="seg s1" style="flex:2"><b>2</b></span><span class="seg s2" style="flex:3"><b>3</b></span><span class="seg s3" style="flex:5"><b>5</b></span></div></div>
-        <div class="blk sep"><span class="blkl">Champions <b>6</b></span>
-          <div class="bar" style="width:100.0%"><span class="seg s1" style="flex:3"><b>3</b></span><span class="seg s2" style="flex:3"><b>3</b></span></div></div>
-      </div>
-      <div class="pcard">
-        <div class="phead"><span class="pname">Víctor</span><span class="pquota">paga 1/3</span></div>
-        <div class="pnum"><b>16</b><span>entradas · 30.2%</span>
-          <span class="delta">-1.7 vs cuota</span></div>
-        <div class="blk"><span class="blkl">LaLiga <b>10</b></span><div class="bar" style="width:100.0%"><span class="seg s1" style="flex:1"><b>1</b></span><span class="seg s2" style="flex:5"><b>5</b></span><span class="seg s3" style="flex:4"><b>4</b></span></div></div>
-        <div class="blk sep"><span class="blkl">Champions <b>6</b></span>
-          <div class="bar" style="width:100.0%"><span class="seg s1" style="flex:4"><b>4</b></span><span class="seg s2" style="flex:2"><b>2</b></span></div></div>
-      </div>
-      <div class="pcard">
-        <div class="phead"><span class="pname">Jorge</span><span class="pquota">paga 1/6</span></div>
-        <div class="pnum"><b>11</b><span>entradas · 20.8%</span>
-          <span class="delta">+2.2 vs cuota</span></div>
-        <div class="blk"><span class="blkl">LaLiga <b>9</b></span><div class="bar" style="width:90.0%"><span class="seg s2" style="flex:4"><b>4</b></span><span class="seg s3" style="flex:5"><b>5</b></span></div></div>
-        <div class="blk sep"><span class="blkl">Champions <b>2</b></span>
-          <div class="bar" style="width:33.3%"><span class="seg s1" style="flex:1"><b>1</b></span><span class="seg s2" style="flex:1"><b>1</b></span></div></div>
-      </div>
-      <div class="pcard">
-        <div class="phead"><span class="pname">Alberto</span><span class="pquota">paga 1/6</span></div>
-        <div class="pnum"><b>10</b><span>entradas · 18.9%</span>
-          <span class="delta">+1.2 vs cuota</span></div>
-        <div class="blk"><span class="blkl">LaLiga <b>8</b></span><div class="bar" style="width:80.0%"><span class="seg s1" style="flex:1"><b>1</b></span><span class="seg s2" style="flex:2"><b>2</b></span><span class="seg s3" style="flex:5"><b>5</b></span></div></div>
-        <div class="blk sep"><span class="blkl">Champions <b>2</b></span>
-          <div class="bar" style="width:33.3%"><span class="seg s2" style="flex:2"><b>2</b></span></div></div>
-      </div>
-  </div>
-  <div class="legend"><span><i class="sw s1"></i>Nivel 1 · partidazo</span>
-    <span><i class="sw s2"></i>Nivel 2 · medio</span>
-    <span><i class="sw s3"></i>Nivel 3 · normal</span></div>
-</section>
-<section>
-  <h2>Calendario</h2>
-  <div class="filters flt">
-    <button class="fb on" data-comp="ALL">Todos</button><button class="fb" data-comp="LIGA">LaLiga</button><button class="fb" data-comp="CHAMPIONS">Champions</button>
-    <span class="fsep"></span><button class="fb" data-who="Pablo">Pablo</button><button class="fb" data-who="Víctor">Víctor</button><button class="fb" data-who="Jorge">Jorge</button><button class="fb" data-who="Alberto">Alberto</button>
-  </div>
-  <table class="cal">
-    <thead><tr><th>Fecha</th><th>Competición</th><th>Rival</th><th>Nivel</th>
-    <th>Quién va</th><th class="th-seats">Ent.</th></tr></thead>
-    <tbody>
-<tr class="mrow"><th colspan="6" scope="colgroup">Agosto 2025</th></tr>
-<tr data-comp="LIGA" data-who="Alberto" class="mtch"><td class="c-date"><span class="d">Mar 19 ago 2025</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J1</span></td><td class="c-rival">CA Osasuna<div class="nota">Apertura temporada</div></td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Alberto</span><span class="who ghost">— libre —</span></td><td class="c-seats">1</td></tr>
-<tr data-comp="LIGA" data-who="Alberto|Jorge" class="mtch"><td class="c-date"><span class="d">Sáb 30 ago 2025</span><span class="h">21:30</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J3</span></td><td class="c-rival">RCD Mallorca</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Alberto</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Septiembre 2025</th></tr>
-<tr data-comp="CHAMPIONS" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">Mar 16 sep 2025</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Fase Liga</span></td><td class="c-rival">Olympique de Marsella<div class="nota">Debut Champions</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Jorge" class="mtch"><td class="c-date"><span class="d">20/21 sep 2025</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J5</span></td><td class="c-rival">RCD Espanyol</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Octubre 2025</th></tr>
-<tr data-comp="LIGA" data-who="Víctor|Jorge" class="mtch"><td class="c-date"><span class="d">4/5 oct 2025</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J8</span></td><td class="c-rival">Villarreal CF<div class="nota">Fue Jorge · DEUDA</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Jorge|Víctor" class="mtch"><td class="c-date"><span class="d">Mié 22 oct 2025</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Fase Liga</span></td><td class="c-rival">Juventus<div class="nota">PARTIDAZO 🔥</div></td><td class="c-niv"><span class="niv n1">N1</span><span class="nivt">Partidazo</span></td><td class="c-who"><span class="who">Jorge</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Alberto" class="mtch"><td class="c-date"><span class="d">25/26 oct 2025</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J10</span></td><td class="c-rival">FC Barcelona<div class="nota">EL CLÁSICO 🔥</div></td><td class="c-niv"><span class="niv n1">N1</span><span class="nivt">Partidazo</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Noviembre 2025</th></tr>
-<tr data-comp="LIGA" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">1/2 nov 2025</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J11</span></td><td class="c-rival">Valencia CF</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Diciembre 2025</th></tr>
-<tr data-comp="LIGA" data-who="Pablo|Alberto" class="mtch"><td class="c-date"><span class="d">6/7 dic 2025</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J15</span></td><td class="c-rival">RC Celta de Vigo</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">Mié 10 dic 2025</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Fase Liga</span></td><td class="c-rival">Manchester City<div class="nota">PARTIDAZO 🔥</div></td><td class="c-niv"><span class="niv n1">N1</span><span class="nivt">Partidazo</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Alberto|Víctor" class="mtch"><td class="c-date"><span class="d">20/21 dic 2025</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J17</span></td><td class="c-rival">Sevilla FC<div class="nota">Va Alberto para saldar deuda con Jorge</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Alberto</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Enero 2026</th></tr>
-<tr data-comp="LIGA" data-who="Pablo|Jorge" class="mtch"><td class="c-date"><span class="d">3/4 ene 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J18</span></td><td class="c-rival">Real Betis</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Víctor|Alberto" class="mtch"><td class="c-date"><span class="d">17/18 ene 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J20</span></td><td class="c-rival">CD Leganés</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Pablo|Alberto" class="mtch"><td class="c-date"><span class="d">Mar 20 ene 2026</span><span class="h">21:00</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Fase Liga</span></td><td class="c-rival">AS Monaco</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Jorge" class="mtch"><td class="c-date"><span class="d">31 ene / 1 feb 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J22</span></td><td class="c-rival">Rayo Vallecano</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Febrero 2026</th></tr>
-<tr data-comp="CHAMPIONS" data-who="Víctor|Jorge" class="mtch tbd"><td class="c-date"><span class="d">Dom 1 feb 2026</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Dieciseisavos</span></td><td class="c-rival">Benfica<div class="nota">Teórico</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Víctor|Jorge" class="mtch"><td class="c-date"><span class="d">14/15 feb 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J24</span></td><td class="c-rival">Real Sociedad<div class="nota">Pablo no pudo ir · fue Jorge</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Marzo 2026</th></tr>
-<tr data-comp="LIGA" data-who="Pablo|Jorge" class="mtch"><td class="c-date"><span class="d">Lun 2 mar 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J26</span></td><td class="c-rival">Getafe CF<div class="nota">Cambiado Getafe y Girona por Atlético · Pablo recupera y debe a Víctor</div></td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Jorge</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="CHAMPIONS" data-who="Pablo|Alberto" class="mtch tbd"><td class="c-date"><span class="d">Mié 11 mar 2026</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Octavos</span></td><td class="c-rival">Manchester City<div class="nota">Teórico</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Jorge|Víctor" class="mtch"><td class="c-date"><span class="d">14/15 mar 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J28</span></td><td class="c-rival">CD Elche</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Jorge</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Víctor|Pablo" class="mtch"><td class="c-date"><span class="d">21/22 mar 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J29</span></td><td class="c-rival">Atlético de Madrid<div class="nota">DERBI 🔥 · Jorge no puede ir</div></td><td class="c-niv"><span class="niv n1">N1</span><span class="nivt">Partidazo</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Abril 2026</th></tr>
-<tr data-comp="CHAMPIONS" data-who="Víctor|Pablo" class="mtch tbd"><td class="c-date"><span class="d">Mié 1 abr 2026</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Cuartos</span></td><td class="c-rival">Rival por determinar<div class="nota">PARTIDAZO 🔥 · Teórico</div></td><td class="c-niv"><span class="niv n1">N1</span><span class="nivt">Partidazo</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Pablo</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Jorge|Alberto" class="mtch"><td class="c-date"><span class="d">11/12 abr 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J31</span></td><td class="c-rival">Girona FC</td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Jorge</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">21/22 abr 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J33</span></td><td class="c-rival">Deportivo Alavés</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr class="mrow"><th colspan="6" scope="colgroup">Mayo 2026</th></tr>
-<tr data-comp="CHAMPIONS" data-who="Pablo|Víctor" class="mtch tbd"><td class="c-date"><span class="d">Vie 1 may 2026</span><span class="h">TBD</span></td><td class="c-comp"><span class="badge b-champions">Champions</span><span class="ronda">Semis</span></td><td class="c-rival">Rival por determinar<div class="nota">PARTIDAZO 🔥 · Teórico</div></td><td class="c-niv"><span class="niv n1">N1</span><span class="nivt">Partidazo</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Víctor|Alberto" class="mtch"><td class="c-date"><span class="d">12/13 may 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J36</span></td><td class="c-rival">Real Oviedo</td><td class="c-niv"><span class="niv n3">N3</span><span class="nivt">Normal</span></td><td class="c-who"><span class="who">Víctor</span><span class="who">Alberto</span></td><td class="c-seats">2</td></tr>
-<tr data-comp="LIGA" data-who="Pablo|Víctor" class="mtch"><td class="c-date"><span class="d">23/24 may 2026</span><span class="h">—</span></td><td class="c-comp"><span class="badge b-liga">LaLiga</span><span class="ronda">J38</span></td><td class="c-rival">Athletic Club<div class="nota">Final liga</div></td><td class="c-niv"><span class="niv n2">N2</span><span class="nivt">Medio</span></td><td class="c-who"><span class="who">Pablo</span><span class="who">Víctor</span></td><td class="c-seats">2</td></tr>
-    </tbody>
-  </table>
-  <div class="empty">Ningún partido con ese filtro.</div>
-</section>
-<section>
-  <h2>Tabla resumen</h2>
-  <table class="sum">
-    <thead><tr><th>Persona</th><th>Paga</th><th>Liga N1</th><th>Liga N2</th><th>Liga N3</th>
-    <th>Liga total</th><th>Champions</th><th>Total</th><th>% real</th><th>% objetivo</th></tr></thead>
-    <tbody><tr><th scope="row">Pablo</th><td>1/3</td><td>2</td><td>3</td><td>5</td><td><b>10</b></td><td>6</td><td><b>16</b></td><td>30.2%</td><td>33.3%</td></tr><tr><th scope="row">Víctor</th><td>1/3</td><td>1</td><td>5</td><td>4</td><td><b>10</b></td><td>6</td><td><b>16</b></td><td>30.2%</td><td>33.3%</td></tr><tr><th scope="row">Jorge</th><td>1/6</td><td>0</td><td>4</td><td>5</td><td><b>9</b></td><td>2</td><td><b>11</b></td><td>20.8%</td><td>16.7%</td></tr><tr><th scope="row">Alberto</th><td>1/6</td><td>1</td><td>2</td><td>5</td><td><b>8</b></td><td>2</td><td><b>10</b></td><td>18.9%</td><td>16.7%</td></tr><tr class="ttot"><th scope="row">TOTAL</th><td>1</td><td>4</td><td>14</td><td>19</td><td><b>37</b></td><td>16</td><td><b>53</b></td><td>100%</td><td>100%</td></tr></tbody>
-  </table>
-</section>
-<section>
-  <h2>Con quién te tocó ir</h2>
-  <table class="matrix">
-    <thead><tr><th></th><th>Pablo</th><th>Víctor</th><th>Jorge</th><th>Alberto</th></tr></thead>
-    <tbody><tr><th scope="row">Pablo</th><td class="dash">—</td><td class=hi>8</td><td>4</td><td>4</td></tr><tr><th scope="row">Víctor</th><td class=hi>8</td><td class="dash">—</td><td>5</td><td>3</td></tr><tr><th scope="row">Jorge</th><td>4</td><td>5</td><td class="dash">—</td><td>2</td></tr><tr><th scope="row">Alberto</th><td>4</td><td>3</td><td>2</td><td class="dash">—</td></tr></tbody>
-  </table>
-</section>
-<section>
-  <h2>Cómo fue aquel sorteo</h2>
-  <div class="rules"><ul>
-    <li><b>Los que menos pagaban acabaron por encima de su cuota.</b> Pablo y Víctor cerraron en
-      30,2% y 30,2% frente al 33,3% que les tocaba, y Jorge y Alberto en
-      20,8% y 18,9% frente al 16,7%. Cerca, pero el reparto no se hizo cuota a cuota.</li>
-    <li><b>Los partidazos sí quedaron desiguales.</b> De los 12 asientos de nivel 1, Pablo y
-      Víctor se llevaron 5 cada uno y a Jorge y Alberto les tocó 1. Ese es
-      justo el desequilibrio que el sorteo de este año corrige aplicando la cuota dentro de cada nivel.</li>
-    <li><b>Hubo deudas e intercambios sobre la marcha</b> (Villarreal, Sevilla, Real Sociedad,
-      Getafe). Están anotados bajo el rival para no perder el rastro.</li>
-    <li><b>19 partidos de Liga y 8 de Champions</b>, 53 entradas en total. El 19 de agosto
-      contra Osasuna solo hubo una entrada, igual que pasa este año el 30 de agosto.</li>
-  </ul></div>
-</section>
-</div>
-
-<footer>
-  Calendario de LaLiga 26/27 según el sorteo oficial (30 jun 2026) publicado por
-  <a href="https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-calendario-del-real-madrid-para-la-liga-2026-27-30-06-2026">Realmadrid.com</a>;
-  fechas de Champions según <a href="https://www.uefa.com/uefachampionsleague/">UEFA</a> y de Copa
-  del Rey según la <a href="https://rfef.es/es/noticias/la-temporada-202627-ya-tiene-establecidas-sus-fechas-clave">RFEF</a>.
-  La temporada 2025/26 procede del Excel del sorteo del año pasado.
-  Las fechas y horas se actualizan solas cada noche desde
-  <a href="https://www.football-data.org/">football-data.org</a>; las que aún no son firmes se muestran como rango.
-  Documento de consulta — si hay cambios o intercambios, se anotan aparte.
-</footer>
-</div>
-<script>
-(function(){
-  var r=document.documentElement;
-  document.getElementById('tt').addEventListener('click',function(){
-    var d=r.getAttribute('data-theme')==='dark'||
-      (!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
-    r.setAttribute('data-theme',d?'light':'dark');});
-
-  // pestañas de temporada
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  function show(k){
-    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.s===k);});
-    [].forEach.call(document.querySelectorAll('.season'),function(s){s.hidden=s.id!=='s'+k;});
-    history.replaceState(null,'',k==='2627'?location.pathname:'#'+k);
+/* Layout: columna de móvil (max 520px) con barra de pestañas fija abajo, igual que la app de la catequesis. */
+:root {
+  --bg: #f4f1fa;
+  --surface: #ffffff;
+  --surface-2: #ebe5f5;
+  --ink: #1e1533;
+  --muted: #655c7d;
+  --line: #e3dcf0;
+  --navy: #3f1f78;
+  --blue: #6a44b2;
+  --blue-soft: #ece5f8;
+  --blue-ink: #3a1c70;
+  --hero-bg: #3a1b6e;
+  --hero-ink: #ffffff;
+  --hero-muted: #cdbfeb;
+  --hl: #ece2d0;
+  --hl-ink: #3a2a14;
+  --chip-sand: #f1eadc;
+  --chip-sand-ink: #6b5634;
+  --warn: #b0361e;
+  --warn-soft: #fbe3dc;
+  --s1: #3a1b6e; --s2: #7b5ac0; --s3: #cfc2ea;
+  --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #120c1f; --surface: #1c1430; --surface-2: #271d40; --ink: #f1ecfa; --muted: #a99fc0; --line: #33284f;
+    --navy: #c5b1f0; --blue: #b29ae8; --blue-soft: #2e2152; --blue-ink: #e2d7f8;
+    --hero-bg: #3b1f70; --hero-ink: #ffffff; --hero-muted: #cdbfeb;
+    --hl: #ece2d0; --hl-ink: #3a2a14;
+    --chip-sand: #332c26; --chip-sand-ink: #e6d7bd; --warn: #f39a80; --warn-soft: #3d2220;
+    --s1: #c5b1f0; --s2: #8162c4; --s3: #3f2f66;
+    color-scheme: dark;
   }
-  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.s);});});
-  function fromHash(){ show(location.hash==='#2526'?'2526':'2627'); }
-  window.addEventListener('hashchange',fromHash);
-  fromHash();
+}
+:root[data-theme="dark"] {
+  --bg: #120c1f; --surface: #1c1430; --surface-2: #271d40; --ink: #f1ecfa; --muted: #a99fc0; --line: #33284f;
+  --navy: #c5b1f0; --blue: #b29ae8; --blue-soft: #2e2152; --blue-ink: #e2d7f8;
+  --hero-bg: #3b1f70; --hero-ink: #ffffff; --hero-muted: #cdbfeb;
+  --hl: #ece2d0; --hl-ink: #3a2a14;
+  --chip-sand: #332c26; --chip-sand-ink: #e6d7bd; --warn: #f39a80; --warn-soft: #3d2220;
+  --s1: #c5b1f0; --s2: #8162c4; --s3: #3f2f66;
+  color-scheme: dark;
+}
 
-  // filtros, independientes por temporada
-  [].forEach.call(document.querySelectorAll('.season'),function(sec){
-    var comp='ALL',who=null,
-        all=[].slice.call(sec.querySelectorAll('.cal tbody tr')),
-        empty=sec.querySelector('.empty');
-    function apply(){
-      var vis=0,head=null,hv=false;
-      all.forEach(function(tr){
-        if(tr.classList.contains('mrow')){if(head)head.style.display=hv?'':'none';head=tr;hv=false;return;}
-        var ok=(comp==='ALL'||tr.dataset.comp===comp)&&
-               (!who||tr.dataset.who.split('|').indexOf(who)>-1);
-        tr.style.display=ok?'':'none'; if(ok){vis++;hv=true;}});
-      if(head)head.style.display=hv?'':'none';
-      empty.style.display=vis?'none':'block';
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button { font: inherit; color: inherit; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+
+.app {
+  max-width: 520px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: calc(20px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+.view { display: grid; gap: 22px; min-width: 0; }
+.view > * { min-width: 0; }
+
+/* Cabecera */
+.masthead { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; padding-top: 8px; }
+.masthead .mt { display: grid; gap: 4px; min-width: 0; }
+.masthead .logo svg { display: block; width: 52px; height: auto; filter: drop-shadow(0 4px 10px rgba(58,27,110,.25)); }
+.masthead .kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.masthead h1 { margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.masthead .course { font-size: 14px; color: var(--muted); font-weight: 500; }
+.section-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+
+/* Selector de persona */
+.me { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.me span { font-size: 13px; color: var(--muted); font-weight: 600; margin-right: 2px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+}
+.opt[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--surface); }
+
+/* Tarjeta principal */
+.hero {
+  display: grid; gap: 18px; align-content: start; width: 100%; text-align: left; cursor: pointer;
+  background: var(--hero-bg); color: var(--hero-ink); border: 0; border-radius: 24px;
+  padding: 22px 20px 20px; position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.14), rgba(255,255,255,0) 70%); pointer-events: none;
+}
+.hero .crest { position: absolute; top: 18px; right: 18px; width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+.hero .tags { padding-right: 56px; }
+.hero .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero .tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; background: rgba(246,241,232,.14); color: var(--hero-ink); }
+.hero .tag.first { background: var(--hl); color: var(--hl-ink); }
+.hero .tag.warn { background: #f0a070; color: #2a1408; }
+.hero .comp { display: block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--hero-muted); }
+.hero .rival { display: block; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; margin-top: 4px; }
+.hero .when { display: block; font-size: 15px; font-weight: 600; color: var(--hero-muted); margin-top: 8px; }
+.hero .when b { color: var(--hero-ink); }
+.hero .facts { display: grid; gap: 12px; border-top: 1px solid rgba(246,241,232,.16); padding-top: 16px; }
+.fact { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; }
+.fact svg { width: 18px; height: 18px; margin-top: 2px; }
+.hero .fact svg { color: var(--hero-muted); }
+.fact strong { display: block; font-weight: 700; }
+.fact small { display: block; color: var(--hero-muted); font-size: 13px; }
+.hero .more { font-size: 13px; font-weight: 600; color: var(--hero-muted); display: inline-flex; align-items: center; gap: 4px; }
+.hero .more svg { width: 14px; height: 14px; }
+.hero mark { background: var(--hl); color: var(--hl-ink); border-radius: 6px; padding: 0 6px; font-weight: 800; }
+
+/* Abonos */
+.keys { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; }
+.keys h2 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.keys h2 svg { width: 16px; height: 16px; color: var(--blue); }
+.flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; align-items: center; gap: 4px; text-align: center; }
+.flow .st { display: grid; gap: 2px; justify-items: center; min-width: 0; }
+.flow .st small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.flow .st b { font-size: 15px; font-weight: 800; line-height: 1.2; }
+.flow .st b.tbd { color: var(--chip-sand-ink); }
+.flow .st span { font-size: 12px; color: var(--muted); line-height: 1.25; }
+.flow > svg { width: 20px; height: 20px; color: var(--blue); justify-self: center; }
+.keys p { margin: 0; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.keys p b { color: var(--ink); }
+
+/* Tarjetas de partido */
+.list { display: grid; gap: 10px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px;
+  display: grid; grid-template-columns: 56px 1fr; gap: 14px; text-align: left; width: 100%; cursor: pointer;
+}
+.card.done { background: transparent; }
+.card.teo { border-style: dashed; }
+.card .body { min-width: 0; display: grid; gap: 6px; }
+.card .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.card .sub { margin: 0; font-size: 13px; color: var(--muted); }
+.card .sub b { color: var(--ink); font-weight: 600; }
+.cal { display: grid; place-items: center; align-self: start; background: var(--blue-soft); color: var(--blue-ink); border-radius: 14px; padding: 6px 0; font-variant-numeric: tabular-nums; }
+.cal b { font-size: 22px; line-height: 1.1; font-weight: 800; }
+.cal b.rg { font-size: 16px; line-height: 1.4; }
+.cal i { font-style: normal; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.cal.past { background: var(--surface-2); color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-ink); }
+.chip.me { background: var(--navy); color: var(--surface); }
+.chip.sand { background: var(--chip-sand); color: var(--chip-sand-ink); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.ghost { background: transparent; border: 1px dashed var(--line); color: var(--muted); font-weight: 600; }
+.lv { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.lv1 { background: var(--s1); color: var(--surface); }
+.lv2 { background: var(--blue-soft); color: var(--blue-ink); }
+.lv3 { background: var(--surface-2); color: var(--muted); }
+.month { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 10px 0 0; }
+.month:first-child { margin-top: 0; }
+
+.btn {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 0; cursor: pointer;
+  font-size: 13px; font-weight: 700; color: var(--surface); background: var(--navy); padding: 10px 14px; border-radius: 10px;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn.light { background: var(--blue-soft); color: var(--blue-ink); }
+.btn.wide { justify-self: stretch; justify-content: center; }
+
+.page-head h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.page-head p { margin: 4px 0 0; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.panel h2 { margin: 0; font-size: 16px; font-weight: 800; }
+.empty { text-align: center; padding: 28px 16px; color: var(--muted); }
+
+/* Estadísticas */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.tile b { display: block; font-size: 26px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tile span { font-size: 12px; color: var(--muted); }
+.person { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.person:first-of-type { border-top: 0; padding-top: 0; }
+.person .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.person .ph strong { font-size: 17px; font-weight: 800; }
+.person .ph span { font-size: 12px; color: var(--muted); }
+.person .num { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.person .num b { font-size: 26px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.person .num span { font-size: 13px; color: var(--muted); }
+.delta { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-variant-numeric: tabular-nums; }
+.prog { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.prog .track { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.prog .track i { display: block; height: 100%; background: var(--navy); border-radius: 3px; }
+.blk { display: grid; gap: 5px; }
+.blk > span { font-size: 12px; color: var(--muted); }
+.blk > span b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar { display: flex; gap: 2px; height: 22px; min-width: 24%; }
+.bar .s { display: flex; align-items: center; justify-content: center; min-width: 20px; border-radius: 3px; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar .s1 { background: var(--s1); color: var(--surface); }
+.bar .s2 { background: var(--s2); color: #fff; }
+.bar .s1, .lv1 { color: var(--surface); }
+.bar .s3 { background: var(--s3); color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.matrix { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.matrix th, .matrix td { padding: 8px 4px; text-align: center; border-bottom: 1px solid var(--line); }
+.matrix tr:last-child th, .matrix tr:last-child td { border-bottom: 0; }
+.matrix thead th { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.matrix tbody th { text-align: left; font-weight: 700; }
+.matrix td.dash { color: var(--line); }
+.matrix td.hi { font-weight: 800; color: var(--blue-ink); }
+.notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+.notes b { color: var(--ink); display: block; }
+
+/* Barra de pestañas */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.tabbar nav { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tabbar a { display: grid; justify-items: center; gap: 2px; padding: 6px; border-radius: 12px; text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 700; }
+.tabbar a svg { width: 22px; height: 22px; }
+.tabbar a[aria-current="page"] { color: var(--blue-ink); background: var(--blue-soft); }
+
+/* Hoja de detalle */
+.scrim { position: fixed; inset: 0; background: rgba(20,10,40,.5); z-index: 30; opacity: 0; transition: opacity .2s; }
+.scrim.open { opacity: 1; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; max-width: 560px; margin: 0 auto;
+  background: var(--surface); border-radius: 24px 24px 0 0; box-shadow: 0 -8px 32px rgba(0,0,0,.18);
+  padding: 10px max(20px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  transform: translateY(100%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
+  max-height: 88vh; overflow-y: auto;
+}
+.sheet.open { transform: translateY(0); }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 14px; }
+.sheet .top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.sheet .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.sheet h2 { margin: 4px 0 6px; font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.sheet .close { border: 0; background: var(--surface-2); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none; }
+.sheet .close svg { width: 18px; height: 18px; }
+.sheet .facts { display: grid; gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.sheet .fact svg { color: var(--blue); }
+.sheet .fact small { color: var(--muted); }
+
+.foot { font-size: 12px; color: var(--muted); text-align: center; margin: 8px 0 0; }
+.foot a { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim, .sheet { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="app">
+  <section class="view" id="view-inicio" aria-labelledby="t-inicio"></section>
+  <section class="view" id="view-calendario" aria-labelledby="t-cal" hidden></section>
+  <section class="view" id="view-estadisticas" aria-labelledby="t-est" hidden></section>
+</main>
+
+<div class="tabbar">
+  <nav aria-label="Secciones">
+    <a href="#inicio" data-tab="inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+      Próximo
+    </a>
+    <a href="#calendario" data-tab="calendario">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Calendario
+    </a>
+    <a href="#estadisticas" data-tab="estadisticas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+      Estadísticas
+    </a>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>
+
+<template id="tpl-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160" role="img" aria-label="Sorteo Bernabéu">
+  <defs>
+    <clipPath id="lg-b"><rect width="100" height="160" rx="20"/></clipPath>
+    <clipPath id="lg-m"><path d="M0 0H60L68 160H0Z"/></clipPath>
+    <clipPath id="lg-w"><path d="M60 0H100V160H68Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#lg-b)">
+    <rect width="100" height="160" fill="#3a1b6e"/>
+    <path d="M60 0H100V160H68Z" fill="#ffffff"/>
+  </g>
+  <g clip-path="url(#lg-m)">
+  <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44.3 31.5c-1.6-6.5 2.2-12.5 8.3-13 5.9-.4 9.6 4.6 8.7 10.2-.7 4.6-4.6 8.4-9.7 8.2-3.6-.1-6.4-2.3-7.3-5.4z"/>
+    <path d="M47.2 36.5l-.7 3.5M55.2 36.6l-.7 3.4"/>
+    <path d="M46.5 40 C44.8 40.5 39.9 42.8 36 43 C32.1 43.2 27.1 42.7 23 41.5 C18.9 40.3 13.4 36.9 11.5 36"/><path d="M12.5 41.5 C14.4 42.5 19.8 45.8 24 47.5 C28.2 49.2 35.2 51.2 37.5 52 C38.3 57.3 39.2 78.7 39.5 84"/><path d="M39.5 84 C39.2 86.8 38.0 94.5 37.5 101 C37.0 107.5 37.0 115.8 36.5 123 C36.0 130.2 34.8 140.5 34.5 144"/><path d="M43.5 145 C43.8 141.3 44.7 130.3 45.5 123 C46.3 115.7 47.7 105.8 48.5 101 C49.3 96.2 50.2 95.2 50.5 94"/><path d="M54.5 40 C56.2 40.5 61.1 42.8 65 43 C68.9 43.2 73.9 42.7 78 41.5 C82.1 40.3 87.6 36.9 89.5 36"/><path d="M88.5 41.5 C86.6 42.5 81.2 45.8 77 47.5 C72.8 49.2 65.8 51.2 63.5 52 C62.7 57.3 61.8 78.7 61.5 84"/><path d="M61.5 84 C61.8 86.8 63.0 94.5 63.5 101 C64.0 107.5 64.0 115.8 64.5 123 C65.0 130.2 66.2 140.5 66.5 144"/><path d="M57.5 145 C57.2 141.3 56.3 130.3 55.5 123 C54.7 115.7 53.3 105.8 52.5 101 C51.7 96.2 50.8 95.2 50.5 94"/>
+    <path d="M39.5 84h22"/>
+    <path d="M39.5 84l-2 17h11l2-7 2 7h11l-2-17"/>
+    <path d="M46.5 40c1.2 3 2.6 4.4 4 4.4s2.8-1.4 4-4.4"/>
+    <path d="M11.5 36l-5.3-4.4M11.8 37.5l-6.5-1.8M12.2 39.3l-6.2 1.2M12.5 41.5l-4.6 3.2M13.3 35.2l-1.6-5.6"/>
+    <path d="M89.5 36l5.3-4.4M89.2 37.5l6.5-1.8M88.8 39.3l6.2 1.2M88.5 41.5l4.6 3.2M87.7 35.2l1.6-5.6"/>
+    <path d="M34.5 144c-2 .4-4.6 1.8-4.4 3.4h13.8l-.4-2.4M66.5 144c2 .4 4.6 1.8 4.4 3.4H57.1l.4-2.4"/>
+  </g>
+  <text x="50.5" y="74" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="19" fill="#ffffff">5</text>
+  </g>
+  <g clip-path="url(#lg-w)">
+  <g fill="none" stroke="#3a1b6e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44.3 31.5c-1.6-6.5 2.2-12.5 8.3-13 5.9-.4 9.6 4.6 8.7 10.2-.7 4.6-4.6 8.4-9.7 8.2-3.6-.1-6.4-2.3-7.3-5.4z"/>
+    <path d="M47.2 36.5l-.7 3.5M55.2 36.6l-.7 3.4"/>
+    <path d="M46.5 40 C44.8 40.5 39.9 42.8 36 43 C32.1 43.2 27.1 42.7 23 41.5 C18.9 40.3 13.4 36.9 11.5 36"/><path d="M12.5 41.5 C14.4 42.5 19.8 45.8 24 47.5 C28.2 49.2 35.2 51.2 37.5 52 C38.3 57.3 39.2 78.7 39.5 84"/><path d="M39.5 84 C39.2 86.8 38.0 94.5 37.5 101 C37.0 107.5 37.0 115.8 36.5 123 C36.0 130.2 34.8 140.5 34.5 144"/><path d="M43.5 145 C43.8 141.3 44.7 130.3 45.5 123 C46.3 115.7 47.7 105.8 48.5 101 C49.3 96.2 50.2 95.2 50.5 94"/><path d="M54.5 40 C56.2 40.5 61.1 42.8 65 43 C68.9 43.2 73.9 42.7 78 41.5 C82.1 40.3 87.6 36.9 89.5 36"/><path d="M88.5 41.5 C86.6 42.5 81.2 45.8 77 47.5 C72.8 49.2 65.8 51.2 63.5 52 C62.7 57.3 61.8 78.7 61.5 84"/><path d="M61.5 84 C61.8 86.8 63.0 94.5 63.5 101 C64.0 107.5 64.0 115.8 64.5 123 C65.0 130.2 66.2 140.5 66.5 144"/><path d="M57.5 145 C57.2 141.3 56.3 130.3 55.5 123 C54.7 115.7 53.3 105.8 52.5 101 C51.7 96.2 50.8 95.2 50.5 94"/>
+    <path d="M39.5 84h22"/>
+    <path d="M39.5 84l-2 17h11l2-7 2 7h11l-2-17"/>
+    <path d="M46.5 40c1.2 3 2.6 4.4 4 4.4s2.8-1.4 4-4.4"/>
+    <path d="M11.5 36l-5.3-4.4M11.8 37.5l-6.5-1.8M12.2 39.3l-6.2 1.2M12.5 41.5l-4.6 3.2M13.3 35.2l-1.6-5.6"/>
+    <path d="M89.5 36l5.3-4.4M89.2 37.5l6.5-1.8M88.8 39.3l6.2 1.2M88.5 41.5l4.6 3.2M87.7 35.2l1.6-5.6"/>
+    <path d="M34.5 144c-2 .4-4.6 1.8-4.4 3.4h13.8l-.4-2.4M66.5 144c2 .4 4.6 1.8 4.4 3.4H57.1l.4-2.4"/>
+  </g>
+  <text x="50.5" y="74" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="19" fill="#3a1b6e">5</text>
+  </g>
+  <rect x="1" y="1" width="98" height="158" rx="19" fill="none" stroke="#3a1b6e" stroke-width="2"/>
+</svg></template>
+
+<script id="datos" type="application/json">{"personas":["Pablo","Víctor","Jorge","Alberto"],"temporadas":{"2627":{"nombre":"2026/27","actual":true,"partidos":[{"id":"L1","comp":"LIGA","ronda":"J1","fecha":"Mié 26 ago 2026","sort":"2026-08-26","hora":"21:00","rival":"Real Sociedad","nivel":2,"nota":"Estreno en casa (jornada aplazada)","aviso":"","estado":"FINISHED","seats":2,"bloque":"LIGA","who":["Alberto","Víctor"]},{"id":"L3","comp":"LIGA","ronda":"J3","fecha":"Dom 30 ago 2026","sort":"2026-08-30","hora":"17:00","rival":"Málaga CF","nivel":3,"nota":"Solo 1 entrada disponible","aviso":"","estado":"FINISHED","seats":1,"bloque":"LIGA","who":["Jorge"]},{"id":"C1","comp":"CHAMPIONS","ronda":"Fase liga · J1","fecha":"Mar 8 sep 2026","sort":"2026-09-08","hora":"21:00","rival":"Inter de Milán","nivel":2,"nota":"","aviso":"","estado":"FINISHED","seats":2,"bloque":"EURO","who":["Jorge","Pablo"]},{"id":"L5","comp":"LIGA","ronda":"J5","fecha":"Sáb 12 sep 2026","sort":"2026-09-12","hora":"21:00","rival":"Rayo Vallecano","nivel":3,"nota":"","aviso":"","estado":"FINISHED","seats":2,"bloque":"LIGA","who":["Pablo","Víctor"]},{"id":"L8","comp":"LIGA","ronda":"J8","fecha":"Sáb 10 oct 2026","sort":"2026-10-10","hora":"21:00","rival":"Villarreal CF","nivel":2,"nota":"","aviso":"","estado":"FINISHED","seats":2,"bloque":"LIGA","who":["Víctor","Jorge"]},{"id":"L9","comp":"LIGA","ronda":"J9","fecha":"Dom 18 oct 2026","sort":"2026-10-18","hora":"21:00","rival":"Sevilla FC","nivel":2,"nota":"","aviso":"","estado":"FINISHED","seats":2,"bloque":"LIGA","who":["Jorge","Alberto"]},{"id":"C2","comp":"CHAMPIONS","ronda":"Fase liga · J3","fecha":"Mié 21 oct 2026","sort":"2026-10-21","hora":"21:00","rival":"RB Leipzig","nivel":2,"nota":"","aviso":"","estado":"FINISHED","seats":2,"bloque":"EURO","who":["Víctor","Alberto"]},{"id":"L13","comp":"LIGA","ronda":"J13","fecha":"Sáb 21 nov 2026","sort":"2026-11-21","hora":"21:00","rival":"RC Celta de Vigo","nivel":3,"nota":"","aviso":"","estado":"FINISHED","seats":2,"bloque":"LIGA","who":["Jorge","Víctor"]},{"id":"C3","comp":"CHAMPIONS","ronda":"Fase liga · J5","fecha":"Mar 24 nov 2026","sort":"2026-11-24","hora":"21:00","rival":"PSV Eindhoven","nivel":3,"nota":"","aviso":"","estado":"FINISHED","seats":2,"bloque":"EURO","who":["Víctor","Pablo"]},{"id":"L14","comp":"LIGA","ronda":"J14","fecha":"Sáb 28 nov 2026","sort":"2026-11-28","hora":"21:00","rival":"Deportivo Alavés","nivel":3,"nota":"","aviso":"","estado":"FINISHED","seats":2,"bloque":"LIGA","who":["Alberto","Víctor"]},{"id":"L16","comp":"LIGA","ronda":"J16","fecha":"Dom 13 dic 2026","sort":"2026-12-13","hora":"21:00","rival":"CA Osasuna","nivel":3,"nota":"","aviso":"","estado":"TIMED","seats":2,"bloque":"LIGA","who":["Pablo","Jorge"]},{"id":"L18","comp":"LIGA","ronda":"J18","fecha":"2/3 ene 2027","sort":"2027-01-02","hora":"TBD","rival":"Getafe CF","nivel":3,"nota":"","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Pablo","Alberto"]},{"id":"L19","comp":"LIGA","ronda":"J19","fecha":"9/10 ene 2027","sort":"2027-01-09","hora":"TBD","rival":"Levante UD","nivel":3,"nota":"","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Alberto","Víctor"]},{"id":"K1","comp":"COPA","ronda":"Cuartos de final","fecha":"Mié 13 ene 2027","sort":"2027-01-13","hora":"TBD","rival":"Rival por determinar","nivel":2,"nota":"Teórico · solo si se juega en el Bernabéu","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"EURO","who":["Víctor","Pablo"]},{"id":"C4","comp":"CHAMPIONS","ronda":"Fase liga · J7","fecha":"Mar 19 ene 2027","sort":"2027-01-19","hora":"21:00","rival":"LASK","nivel":3,"nota":"","aviso":"","estado":"TIMED","seats":2,"bloque":"EURO","who":["Víctor","Pablo"]},{"id":"L21","comp":"LIGA","ronda":"J21","fecha":"23/24 ene 2027","sort":"2027-01-23","hora":"TBD","rival":"Real Betis","nivel":2,"nota":"","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Pablo","Jorge"]},{"id":"L24","comp":"LIGA","ronda":"J24","fecha":"13/14 feb 2027","sort":"2027-02-13","hora":"TBD","rival":"Athletic Club","nivel":2,"nota":"","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Pablo","Víctor"]},{"id":"C5","comp":"CHAMPIONS","ronda":"Play-off (vuelta)","fecha":"23/24 feb 2027","sort":"2027-02-23","hora":"21:00","rival":"Rival por determinar","nivel":2,"nota":"Condicional · solo si el Madrid acaba 9º-24º","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"EURO","who":["Víctor","Jorge"]},{"id":"L26","comp":"LIGA","ronda":"J26","fecha":"27/28 feb 2027","sort":"2027-02-27","hora":"TBD","rival":"Valencia CF","nivel":2,"nota":"","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Pablo","Víctor"]},{"id":"K2","comp":"COPA","ronda":"Semifinal (vuelta)","fecha":"Mié 3 mar 2027","sort":"2027-03-03","hora":"TBD","rival":"Rival por determinar","nivel":1,"nota":"Teórico","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"EURO","who":["Alberto","Pablo"]},{"id":"L28","comp":"LIGA","ronda":"J28","fecha":"13/14 mar 2027","sort":"2027-03-13","hora":"TBD","rival":"RCD Espanyol","nivel":3,"nota":"","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Víctor","Pablo"]},{"id":"C6","comp":"CHAMPIONS","ronda":"Octavos (vuelta)","fecha":"16/17 mar 2027","sort":"2027-03-16","hora":"21:00","rival":"Rival por determinar","nivel":2,"nota":"Teórico","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"EURO","who":["Víctor","Pablo"]},{"id":"L30","comp":"LIGA","ronda":"J30","fecha":"3/4 abr 2027","sort":"2027-04-03","hora":"TBD","rival":"Atlético de Madrid","nivel":1,"nota":"DERBI","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Alberto","Pablo"]},{"id":"C7","comp":"CHAMPIONS","ronda":"Cuartos (una de las 2)","fecha":"6/7 o 13/14 abr 2027","sort":"2027-04-13","hora":"21:00","rival":"Rival por determinar","nivel":2,"nota":"Teórico","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"EURO","who":["Víctor","Jorge"]},{"id":"L33","comp":"LIGA","ronda":"J33","fecha":"20/22 abr 2027","sort":"2027-04-20","hora":"TBD","rival":"Elche CF","nivel":3,"nota":"","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Víctor","Pablo"]},{"id":"C8","comp":"CHAMPIONS","ronda":"Semifinal (una de las 2)","fecha":"27/28 abr o 4/5 may 2027","sort":"2027-05-04","hora":"21:00","rival":"Rival por determinar","nivel":2,"nota":"Teórico","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"EURO","who":["Pablo","Alberto"]},{"id":"L35","comp":"LIGA","ronda":"J35","fecha":"8/9 may 2027","sort":"2027-05-08","hora":"TBD","rival":"FC Barcelona","nivel":1,"nota":"EL CLÁSICO","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Jorge","Víctor"]},{"id":"L36","comp":"LIGA","ronda":"J36","fecha":"15/16 may 2027","sort":"2027-05-15","hora":"TBD","rival":"Racing de Santander","nivel":3,"nota":"","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Pablo","Víctor"]},{"id":"L38","comp":"LIGA","ronda":"J38","fecha":"29/30 may 2027","sort":"2027-05-29","hora":"TBD","rival":"RC Deportivo","nivel":3,"nota":"Última jornada","aviso":"","estado":"SCHEDULED","seats":2,"bloque":"LIGA","who":["Pablo","Alberto"]}],"resumen":{"partidos":29,"entradas":57,"porComp":{"LIGA":19,"CHAMPIONS":8,"COPA":2},"personas":[{"nombre":"Pablo","paga":"1/3","total":18,"pct":31.6,"objetivo":33.3,"delta":-1.0,"liga":[1,3,7],"euro":[1,4,2]},{"nombre":"Víctor","paga":"1/3","total":19,"pct":33.3,"objetivo":33.3,"delta":0.0,"liga":[1,4,7],"euro":[0,5,2]},{"nombre":"Jorge","paga":"1/6","total":10,"pct":17.5,"objetivo":16.7,"delta":0.5,"liga":[1,3,3],"euro":[0,3,0]},{"nombre":"Alberto","paga":"1/6","total":10,"pct":17.5,"objetivo":16.7,"delta":0.5,"liga":[1,2,4],"euro":[1,2,0]}],"parejas":{"Pablo|Víctor":10,"Pablo|Jorge":3,"Pablo|Alberto":5,"Víctor|Pablo":10,"Víctor|Jorge":5,"Víctor|Alberto":4,"Jorge|Pablo":3,"Jorge|Víctor":5,"Jorge|Alberto":1,"Alberto|Pablo":5,"Alberto|Víctor":4,"Alberto|Jorge":1}}},"2526":{"nombre":"2025/26","actual":false,"partidos":[{"id":"H0","comp":"LIGA","ronda":"J1","fecha":"Mar 19 ago 2025","sort":"2025-08-19","hora":"21:00","rival":"CA Osasuna","nivel":3,"nota":"Apertura temporada","aviso":"","estado":"","seats":1,"bloque":"LIGA","who":["Alberto"]},{"id":"H1","comp":"LIGA","ronda":"J3","fecha":"Sáb 30 ago 2025","sort":"2025-08-30","hora":"21:30","rival":"RCD Mallorca","nivel":3,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Alberto","Jorge"]},{"id":"H2","comp":"CHAMPIONS","ronda":"Fase Liga","fecha":"Mar 16 sep 2025","sort":"2025-09-16","hora":"21:00","rival":"Olympique de Marsella","nivel":2,"nota":"Debut Champions","aviso":"","estado":"","seats":2,"bloque":"EURO","who":["Pablo","Víctor"]},{"id":"H3","comp":"LIGA","ronda":"J5","fecha":"20/21 sep 2025","sort":"2025-09-20","hora":"—","rival":"RCD Espanyol","nivel":3,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Pablo","Jorge"]},{"id":"H4","comp":"LIGA","ronda":"J8","fecha":"4/5 oct 2025","sort":"2025-10-04","hora":"—","rival":"Villarreal CF","nivel":2,"nota":"Fue Jorge · DEUDA","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Víctor","Jorge"]},{"id":"H5","comp":"CHAMPIONS","ronda":"Fase Liga","fecha":"Mié 22 oct 2025","sort":"2025-10-22","hora":"21:00","rival":"Juventus","nivel":1,"nota":"PARTIDAZO","aviso":"","estado":"","seats":2,"bloque":"EURO","who":["Jorge","Víctor"]},{"id":"H6","comp":"LIGA","ronda":"J10","fecha":"25/26 oct 2025","sort":"2025-10-25","hora":"—","rival":"FC Barcelona","nivel":1,"nota":"EL CLÁSICO","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Pablo","Alberto"]},{"id":"H7","comp":"LIGA","ronda":"J11","fecha":"1/2 nov 2025","sort":"2025-11-01","hora":"—","rival":"Valencia CF","nivel":2,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Pablo","Víctor"]},{"id":"H8","comp":"LIGA","ronda":"J15","fecha":"6/7 dic 2025","sort":"2025-12-06","hora":"—","rival":"RC Celta de Vigo","nivel":3,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Pablo","Alberto"]},{"id":"H9","comp":"CHAMPIONS","ronda":"Fase Liga","fecha":"Mié 10 dic 2025","sort":"2025-12-10","hora":"21:00","rival":"Manchester City","nivel":1,"nota":"PARTIDAZO","aviso":"","estado":"","seats":2,"bloque":"EURO","who":["Pablo","Víctor"]},{"id":"H10","comp":"LIGA","ronda":"J17","fecha":"20/21 dic 2025","sort":"2025-12-20","hora":"—","rival":"Sevilla FC","nivel":2,"nota":"Va Alberto para saldar deuda con Jorge","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Alberto","Víctor"]},{"id":"H11","comp":"LIGA","ronda":"J18","fecha":"3/4 ene 2026","sort":"2026-01-03","hora":"—","rival":"Real Betis","nivel":2,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Pablo","Jorge"]},{"id":"H12","comp":"LIGA","ronda":"J20","fecha":"17/18 ene 2026","sort":"2026-01-17","hora":"—","rival":"CD Leganés","nivel":3,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Víctor","Alberto"]},{"id":"H13","comp":"CHAMPIONS","ronda":"Fase Liga","fecha":"Mar 20 ene 2026","sort":"2026-01-20","hora":"21:00","rival":"AS Monaco","nivel":2,"nota":"","aviso":"","estado":"","seats":2,"bloque":"EURO","who":["Pablo","Alberto"]},{"id":"H14","comp":"LIGA","ronda":"J22","fecha":"31 ene / 1 feb 2026","sort":"2026-01-31","hora":"—","rival":"Rayo Vallecano","nivel":3,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Pablo","Jorge"]},{"id":"H15","comp":"CHAMPIONS","ronda":"Dieciseisavos","fecha":"Dom 1 feb 2026","sort":"2026-02-01","hora":"TBD","rival":"Benfica","nivel":2,"nota":"Teórico","aviso":"","estado":"","seats":2,"bloque":"EURO","who":["Víctor","Jorge"]},{"id":"H16","comp":"LIGA","ronda":"J24","fecha":"14/15 feb 2026","sort":"2026-02-14","hora":"—","rival":"Real Sociedad","nivel":2,"nota":"Pablo no pudo ir · fue Jorge","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Víctor","Jorge"]},{"id":"H17","comp":"LIGA","ronda":"J26","fecha":"Lun 2 mar 2026","sort":"2026-03-02","hora":"—","rival":"Getafe CF","nivel":3,"nota":"Cambiado Getafe y Girona por Atlético · Pablo recupera y debe a Víctor","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Pablo","Jorge"]},{"id":"H18","comp":"CHAMPIONS","ronda":"Octavos","fecha":"Mié 11 mar 2026","sort":"2026-03-11","hora":"TBD","rival":"Manchester City","nivel":2,"nota":"Teórico","aviso":"","estado":"","seats":2,"bloque":"EURO","who":["Pablo","Alberto"]},{"id":"H19","comp":"LIGA","ronda":"J28","fecha":"14/15 mar 2026","sort":"2026-03-14","hora":"—","rival":"CD Elche","nivel":3,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Jorge","Víctor"]},{"id":"H20","comp":"LIGA","ronda":"J29","fecha":"21/22 mar 2026","sort":"2026-03-21","hora":"—","rival":"Atlético de Madrid","nivel":1,"nota":"DERBI · Jorge no puede ir","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Víctor","Pablo"]},{"id":"H21","comp":"CHAMPIONS","ronda":"Cuartos","fecha":"Mié 1 abr 2026","sort":"2026-04-01","hora":"TBD","rival":"Rival por determinar","nivel":1,"nota":"PARTIDAZO · Teórico","aviso":"","estado":"","seats":2,"bloque":"EURO","who":["Víctor","Pablo"]},{"id":"H22","comp":"LIGA","ronda":"J31","fecha":"11/12 abr 2026","sort":"2026-04-11","hora":"—","rival":"Girona FC","nivel":2,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Jorge","Alberto"]},{"id":"H23","comp":"LIGA","ronda":"J33","fecha":"21/22 abr 2026","sort":"2026-04-21","hora":"—","rival":"Deportivo Alavés","nivel":3,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Pablo","Víctor"]},{"id":"H24","comp":"CHAMPIONS","ronda":"Semis","fecha":"Vie 1 may 2026","sort":"2026-05-01","hora":"TBD","rival":"Rival por determinar","nivel":1,"nota":"PARTIDAZO · Teórico","aviso":"","estado":"","seats":2,"bloque":"EURO","who":["Pablo","Víctor"]},{"id":"H25","comp":"LIGA","ronda":"J36","fecha":"12/13 may 2026","sort":"2026-05-12","hora":"—","rival":"Real Oviedo","nivel":3,"nota":"","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Víctor","Alberto"]},{"id":"H26","comp":"LIGA","ronda":"J38","fecha":"23/24 may 2026","sort":"2026-05-23","hora":"—","rival":"Athletic Club","nivel":2,"nota":"Final liga","aviso":"","estado":"","seats":2,"bloque":"LIGA","who":["Pablo","Víctor"]}],"resumen":{"partidos":27,"entradas":53,"porComp":{"LIGA":19,"CHAMPIONS":8},"personas":[{"nombre":"Pablo","paga":"1/3","total":16,"pct":30.2,"objetivo":33.3,"delta":-1.7,"liga":[2,3,5],"euro":[3,3,0]},{"nombre":"Víctor","paga":"1/3","total":16,"pct":30.2,"objetivo":33.3,"delta":-1.7,"liga":[1,5,4],"euro":[4,2,0]},{"nombre":"Jorge","paga":"1/6","total":11,"pct":20.8,"objetivo":16.7,"delta":2.2,"liga":[0,4,5],"euro":[1,1,0]},{"nombre":"Alberto","paga":"1/6","total":10,"pct":18.9,"objetivo":16.7,"delta":1.2,"liga":[1,2,5],"euro":[0,2,0]}],"parejas":{"Pablo|Víctor":8,"Pablo|Jorge":4,"Pablo|Alberto":4,"Víctor|Pablo":8,"Víctor|Jorge":5,"Víctor|Alberto":3,"Jorge|Pablo":4,"Jorge|Víctor":5,"Jorge|Alberto":2,"Alberto|Pablo":4,"Alberto|Víctor":3,"Alberto|Jorge":2}},"historia":[["Los que menos pagaban acabaron por encima de su cuota.","Pablo y Víctor cerraron en 30,2% y 30,2% frente al 33,3%; Jorge y Alberto en 20,8% y 18,9% frente al 16,7%."],["Los partidazos quedaron desiguales.","De los 12 asientos de nivel 1, Pablo y Víctor se llevaron 5 cada uno y Jorge y Alberto 1. Es lo que corrige el sorteo de este año, con la cuota dentro de cada nivel."],["Hubo deudas e intercambios sobre la marcha.","Villarreal, Sevilla, Real Sociedad y Getafe. Están anotados en cada partido."],["19 partidos de Liga y 8 de Champions, 53 entradas.","El 19 de agosto contra Osasuna solo hubo una entrada."]]}}}</script>
+
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById("datos").textContent);
+  const S = D.temporadas["2627"];
+  const PEOPLE = D.personas;
+  // Los nombres siempre en el mismo orden, venga como venga del sorteo.
+  Object.values(D.temporadas).forEach(T => T.partidos.forEach(m => m.who.sort((a, b) => PEOPLE.indexOf(a) - PEOPLE.indexOf(b))));
+  // Prioridad para quedarse los abonos cuando nadie repite (o repiten los dos).
+  const PRIORIDAD = ["Pablo", "Víctor"];
+  const COMP = { LIGA: "LaLiga", CHAMPIONS: "Champions", COPA: "Copa del Rey" };
+  const NIVEL = { 1: "Partidazo", 2: "Medio", 3: "Normal" };
+  const NIVELTXT = { 1: "Partidazo", 2: "Partido de nivel medio", 3: "Partido normal" };
+  const POR_DET = "Rival por determinar";
+  const LOGO = document.getElementById("tpl-logo").innerHTML;
+  // Escudo del Real Madrid, enlazado desde Wikipedia (no se copia en el repo). Si no carga, se quita.
+  const ESCUDO = "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg";
+  const MIN = 60000, DAY = 86400000;
+
+  // ---------- Utilidades ----------
+  // ?ahora=2026-12-13T20:45 simula otra hora (para comprobar la página).
+  const AHORA = (() => {
+    const q = new URLSearchParams(location.search).get("ahora");
+    const d = q ? new Date(q) : null;
+    return d && !isNaN(d) ? d : null;
+  })();
+  const now = () => AHORA || new Date();
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const fmt = (d, o) => new Intl.DateTimeFormat("es-ES", o).format(d);
+  const weekday = d => cap(fmt(d, { weekday: "long" }));
+  const dayMonth = d => fmt(d, { day: "numeric", month: "long" });
+  const shortMonth = d => fmt(d, { month: "short" }).replace(".", "");
+  const monthYear = d => cap(fmt(d, { month: "long", year: "numeric" }));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const y = list => list.length < 2 ? (list[0] || "") : list.slice(0, -1).join(", ") + " y " + list[list.length - 1];
+  const o = list => list.length < 2 ? (list[0] || "") : list.slice(0, -1).join(", ") + " o " + list[list.length - 1];
+  const sinAnio = s => s.replace(/\s\d{4}$/, "");
+
+  const ICON = {
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>'
+  };
+
+  // ---------- Persona elegida ----------
+  let yo = null;
+  try { yo = localStorage.getItem("bernabeu-yo"); } catch (e) {}
+  if (PEOPLE.indexOf(yo) < 0) yo = null;
+  function setYo(p) {
+    yo = yo === p ? null : p;
+    try { yo ? localStorage.setItem("bernabeu-yo", yo) : localStorage.removeItem("bernabeu-yo"); } catch (e) {}
+    filtro = yo;
+    renderAll();
+  }
+
+  // ---------- Tiempo de cada partido ----------
+  // La hora solo es firme si hay HH:MM y la fecha es un día concreto. Mientras LaLiga no
+  // fija la jornada, la fecha es un rango ("2/3 ene") y la hora no vale.
+  function tiempo(m) {
+    if (m._t) return m._t;
+    const [yy, mm, dd] = m.sort.split("-").map(Number);
+    const rango = /\/| o /.test(m.fecha);
+    const firme = /^\d{1,2}:\d{2}$/.test(m.hora) && !rango;
+    let t;
+    if (firme) {
+      const [h, mi] = m.hora.split(":").map(Number);
+      const ko = new Date(yy, mm - 1, dd, h, mi);
+      // El partido de hoy se enseña hasta 30 minutos antes; luego pasa el siguiente.
+      t = { ko, firme, dia: new Date(yy, mm - 1, dd), corte: new Date(+ko - 30 * MIN), fin: new Date(+ko + 120 * MIN) };
+    } else {
+      const dia = new Date(yy, mm - 1, dd);
+      const fin = new Date(+dia + (rango ? 2 : 1) * DAY);
+      t = { ko: dia, firme, dia, corte: fin, fin };
     }
-    sec.querySelector('.flt').addEventListener('click',function(e){
-      var t=e.target.closest('.fb'); if(!t)return;
-      if(t.dataset.comp){comp=t.dataset.comp;
-        [].forEach.call(this.querySelectorAll('.fb[data-comp]'),function(x){x.classList.toggle('on',x===t);});
-      }else{var same=t.classList.contains('on'); who=same?null:t.dataset.who;
-        [].forEach.call(this.querySelectorAll('.fb[data-who]'),function(x){x.classList.toggle('on',!same&&x===t);});}
-      apply();});
+    return (m._t = t);
+  }
+  const jugado = m => m.estado === "FINISHED" || now() >= tiempo(m).fin;
+  const teorico = m => m.rival === POR_DET;
+  // Para el próximo partido y los abonos solo cuentan los partidos con rival conocido:
+  // una eliminatoria sin cruce puede no jugarse nunca en el Bernabéu.
+  const REALES = S.partidos.filter(m => !teorico(m) && m.estado !== "CANCELLED");
+
+  function proximo() {
+    const t = now();
+    return REALES.find(m => t < tiempo(m).corte) || null;
+  }
+
+  function cuenta(m) {
+    const t = now(), tm = tiempo(m);
+    const hoy = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    const n = Math.round((tm.dia - hoy) / DAY);
+    if (n <= 0) return tm.firme ? "Hoy a las " + m.hora : "Esta jornada";
+    if (n === 1) return "Mañana";
+    if (n <= 31) return "Dentro de " + n + " días";
+    return "Dentro de " + Math.round(n / 7) + " semanas";
+  }
+
+  function cuando(m) {
+    const tm = tiempo(m);
+    if (tm.firme) return `${weekday(tm.ko)}, ${dayMonth(tm.ko)} · <b>${esc(m.hora)} h</b>`;
+    return `${esc(sinAnio(m.fecha))} · <b>hora por confirmar</b>`;
+  }
+
+  // ---------- Abonos ----------
+  // Después de cada partido, los abonos se los queda:
+  //   1. quien va hoy y repite en el siguiente partido (si repiten los dos, Pablo y luego Víctor);
+  //   2. si nadie repite, Pablo si ha ido;
+  //   3. si Pablo no ha ido, Víctor si ha ido;
+  //   4. si no, queda por decidir.
+  function tras(m) {
+    const i = REALES.indexOf(m);
+    const sig = i >= 0 ? REALES[i + 1] : null;
+    if (!sig) return { who: null, sig: null, porque: "Último partido de la temporada." };
+    const rep = m.who.filter(p => sig.who.indexOf(p) >= 0);
+    const contra = `contra ${sig.rival} (${sinAnio(sig.fecha)})`;
+    if (rep.length) {
+      const who = rep.length > 1 ? (PRIORIDAD.find(p => rep.indexOf(p) >= 0) || rep[0]) : rep[0];
+      return { who, sig, porque: rep.length > 1 ? `Repiten los dos ${contra}; se los queda ${who}.` : `${who} repite ${contra}.` };
+    }
+    const who = PRIORIDAD.find(p => m.who.indexOf(p) >= 0) || null;
+    if (who === "Pablo") return { who, sig, porque: `Ninguno repite ${contra}, así que se los queda Pablo.` };
+    if (who) return { who, sig, porque: `Ninguno repite ${contra} y Pablo no va, así que se los queda Víctor.` };
+    return { who: null, sig, porque: `Ninguno repite ${contra} y no van ni Pablo ni Víctor: hay que decidirlo.` };
+  }
+  function antes(m) {
+    const i = REALES.indexOf(m);
+    return i > 0 ? Object.assign(tras(REALES[i - 1]), { prev: REALES[i - 1] }) : null;
+  }
+
+  const who = p => `<span class="chip${p === yo ? " me" : ""}">${esc(p)}</span>`;
+  const whoChips = m => m.who.map(who).join("") + (m.seats === 1 ? '<span class="chip ghost">Solo 1 entrada</span>' : "");
+  const lvChip = m => teorico(m) && S.partidos.indexOf(m) >= 0
+    ? `<span class="lv lv${m.nivel}">Nivel provisional</span>`
+    : `<span class="lv lv${m.nivel}">${NIVEL[m.nivel]}</span>`;
+
+  // ---------- Vista: Próximo ----------
+  function masthead() {
+    return `
+      <header class="masthead">
+        <div class="logo" aria-hidden="true">${LOGO}</div>
+        <div class="mt">
+          <div class="kicker">Abonos del Bernabéu</div>
+          <h1 id="t-inicio">Sorteo Bernabéu</h1>
+          <div class="course">Temporada ${S.nombre} · Pablo, Víctor, Jorge y Alberto</div>
+        </div>
+      </header>`;
+  }
+
+  function selectorYo() {
+    return `
+      <div class="me" role="group" aria-label="Quién eres">
+        <span>¿Quién eres?</span>
+        <div class="seg">${PEOPLE.map(p => `<button class="opt" type="button" data-yo="${esc(p)}" aria-pressed="${p === yo}">${esc(p)}</button>`).join("")}</div>
+      </div>`;
+  }
+
+  function hero(m) {
+    const tm = tiempo(m);
+    const voy = yo && m.who.indexOf(yo) >= 0;
+    const ahora = now();
+    const esHoy = tm.firme && tm.dia.toDateString() === ahora.toDateString();
+    const quien = m.who.length ? y(m.who.map(p => p === yo ? `<mark>${esc(p)}</mark>` : esc(p))) : "Nadie";
+    return `
+      <button class="hero" type="button" data-open="${m.id}" aria-label="${esc(m.rival)}, ver detalle">
+        <img class="crest" src="${ESCUDO}" alt="" width="46" height="46" referrerpolicy="no-referrer" onerror="this.remove()">
+        <span class="tags">
+          <span class="tag first">${esHoy ? "Hoy a las " + esc(m.hora) : "Próximo partido"}</span>
+          ${esHoy ? "" : `<span class="tag">${cuenta(m)}</span>`}
+          ${voy ? '<span class="tag">Te toca</span>' : ""}
+          ${m.aviso ? `<span class="tag warn">${esc(m.aviso)}</span>` : ""}
+        </span>
+        <span>
+          <span class="comp">${COMP[m.comp]} · ${esc(m.ronda)}</span>
+          <span class="rival">${esc(m.rival)}</span>
+          <span class="when">${cuando(m)}</span>
+        </span>
+        <span class="facts">
+          <span class="fact">${ICON.users}<span><strong>Van ${quien}</strong><small>${m.seats === 1 ? "Solo hay una entrada" : NIVELTXT[m.nivel] + (m.nota ? " · " + esc(m.nota) : "")}</small></span></span>
+        </span>
+        <span class="more">Ver detalle ${ICON.right}</span>
+      </button>`;
+  }
+
+  function abonos(m) {
+    const a = antes(m), d = tras(m);
+    const tiene = a && a.who;
+    const st = (lbl, name, sub, vacio) => `<div class="st"><small>${lbl}</small><b class="${name ? "" : "tbd"}">${name ? esc(name) : (vacio || "Por decidir")}</b><span>${sub}</span></div>`;
+    let entrega;
+    if (!a) entrega = "Primer partido de la temporada.";
+    else if (!tiene) entrega = `Tras ${esc(a.prev.rival)} quedó por decidir quién se los quedaba.`;
+    else if (m.who.indexOf(tiene) >= 0) entrega = `<b>${esc(tiene)}</b> ya los tiene y va al partido.`;
+    else entrega = `<b>${esc(tiene)}</b> tiene que dárselos a <b>${esc(o(m.who))}</b> antes del partido.`;
+    const despues = d.sig ? `Al acabar: ${esc(d.porque)}` : "Es el último partido de la temporada.";
+    return `
+      <div class="keys" aria-label="Abonos">
+        <h2>${ICON.ticket} Los abonos</h2>
+        <div class="flow">
+          ${st("Ahora", tiene, a ? "desde " + esc(a.prev.rival) : "", a ? "" : "Inicio")}
+          ${ICON.arrow}
+          ${st("En el partido", y(m.who), esc(m.rival))}
+          ${ICON.arrow}
+          ${st("Después", d.sig ? d.who : null, d.sig ? "hasta " + esc(d.sig.rival) : "", d.sig ? "" : "Fin de temporada")}
+        </div>
+        <p>${entrega} ${despues}</p>
+      </div>`;
+  }
+
+  function miniCard(m, opts) {
+    opts = opts || {};
+    const tm = tiempo(m);
+    const past = opts.past;
+    const dateBox = tm.firme || !/\//.test(m.fecha)
+      ? `<b>${tm.dia.getDate()}</b><i>${shortMonth(tm.dia)}</i>`
+      : `<b class="rg">${esc(m.fecha.split(" ")[0])}</b><i>${shortMonth(tm.dia)}</i>`;
+    const d = !teorico(m) && !past ? tras(m) : null;
+    const sub = [];
+    sub.push(tm.firme ? `${cap(fmt(tm.ko, { weekday: "short" }).replace(".", ""))} ${m.hora} h` : "Hora por confirmar");
+    if (d && d.sig) sub.push(`Abonos después: <b>${d.who ? esc(d.who) : "por decidir"}</b>`);
+    return `
+      <button class="card${past ? " done" : ""}${teorico(m) ? " teo" : ""}" type="button" data-open="${m.id}" data-season="${opts.season || "2627"}">
+        <div class="cal${past ? " past" : ""}">${dateBox}</div>
+        <div class="body">
+          <div class="eyebrow">${COMP[m.comp]} · ${esc(m.ronda)}</div>
+          <h3>${esc(m.rival)}</h3>
+          <div class="chips">${whoChips(m)}${m.nivel === 1 && !teorico(m) ? lvChip(m) : ""}${m.aviso ? `<span class="chip warn">${esc(m.aviso)}</span>` : ""}${teorico(m) ? `<span class="chip sand">${esc(m.nota || "Por confirmar")}</span>` : ""}</div>
+          ${past ? "" : `<p class="sub">${sub.join(" · ")}</p>`}
+        </div>
+      </button>`;
+  }
+
+  function miProximo() {
+    if (!yo) return "";
+    const p = proximo();
+    const mios = REALES.filter(m => !jugado(m) && m.who.indexOf(yo) >= 0 && m !== p);
+    const total = S.partidos.filter(m => m.who.indexOf(yo) >= 0).length;
+    const ido = S.partidos.filter(m => jugado(m) && m.who.indexOf(yo) >= 0).length;
+    const enHero = p && p.who.indexOf(yo) >= 0;
+    if (!mios.length && !enHero) return `<p class="section-label">Tu próximo partido</p><p class="empty">No te queda ningún partido esta temporada.</p>`;
+    const sig = enHero ? null : mios[0];
+    return `
+      <div>
+        <p class="section-label">${enHero ? "Tu siguiente partido" : "Tu próximo partido"}</p>
+        ${sig ? `<div class="list">${miniCard(sig)}</div>` : (mios[0] ? `<div class="list">${miniCard(mios[0])}</div>` : `<p class="sub">Este es el último que te toca.</p>`)}
+        <p class="foot" style="text-align:left">Has ido a ${ido} de tus ${total} partidos de la temporada.</p>
+      </div>`;
+  }
+
+  function renderInicio() {
+    const el = document.getElementById("view-inicio");
+    const m = proximo();
+    let html = masthead() + selectorYo();
+    if (!m) {
+      el.innerHTML = html + `<p class="empty">No quedan partidos esta temporada. Toca esperar al sorteo de la siguiente.</p>`;
+      return;
+    }
+    const i = REALES.indexOf(m);
+    const despues = S.partidos.filter(x => !jugado(x) && x !== m && tiempo(x).corte > tiempo(m).corte).slice(0, 3);
+    html += `
+      <div>${hero(m)}</div>
+      ${abonos(m)}
+      ${miProximo()}
+      <div>
+        <p class="section-label">Después</p>
+        <div class="list">${despues.map(x => miniCard(x)).join("")}</div>
+      </div>
+      <a class="btn light wide" href="#calendario">Ver el calendario completo ${ICON.right}</a>`;
+    el.innerHTML = html;
+  }
+
+  // ---------- Vista: Calendario ----------
+  let filtro = yo;
+  let verJugados = false;
+
+  function porMes(list, season, past) {
+    let out = "", last = null;
+    list.forEach(m => {
+      const k = m.sort.slice(0, 7);
+      if (k !== last) { last = k; out += `<p class="month">${monthYear(tiempo(m).dia)}</p>`; }
+      out += miniCard(m, { past, season });
+    });
+    return out;
+  }
+
+  function renderCalendario() {
+    const el = document.getElementById("view-calendario");
+    const pasa = m => !filtro || m.who.indexOf(filtro) >= 0;
+    const futuros = S.partidos.filter(m => !jugado(m) && pasa(m));
+    const pasados = S.partidos.filter(m => jugado(m) && pasa(m)).reverse();
+    el.innerHTML = `
+      <header class="page-head">
+        <h1 id="t-cal">Calendario</h1>
+        <p>Todos los partidos en el Bernabéu de la temporada ${S.nombre}.</p>
+      </header>
+      <div class="seg" role="group" aria-label="Filtrar por persona">
+        <button class="opt" type="button" data-filtro="" aria-pressed="${!filtro}">Todos</button>
+        ${PEOPLE.map(p => `<button class="opt" type="button" data-filtro="${esc(p)}" aria-pressed="${p === filtro}">${esc(p)}</button>`).join("")}
+      </div>
+      <div class="list">${futuros.length ? porMes(futuros, "2627", false) : `<p class="empty">No quedan partidos${filtro ? " para " + esc(filtro) : ""}.</p>`}</div>
+      ${pasados.length ? `
+        <button class="btn light wide" type="button" data-jugados aria-expanded="${verJugados}">
+          ${verJugados ? ICON.up + " Ocultar" : ICON.down + " Ver"} los partidos jugados (${pasados.length})
+        </button>
+        ${verJugados ? `<div class="list">${porMes(pasados, "2627", true)}</div>` : ""}` : ""}
+      <p class="foot">Fechas y horas al día desde football-data.org (la Copa del Rey se actualiza a mano).<br>Los partidos con borde discontinuo son teóricos: solo si se juegan en el Bernabéu.</p>`;
+  }
+
+  // ---------- Vista: Estadísticas ----------
+  let temporada = "2627";
+
+  function bar(c, max) {
+    const total = c[0] + c[1] + c[2];
+    if (!total) return `<div class="bar"></div>`;
+    return `<div class="bar" style="width:${(total / max * 100).toFixed(1)}%">${c.map((n, i) => n ? `<span class="s s${i + 1}" style="flex:${n}">${n}</span>` : "").join("")}</div>`;
+  }
+
+  function renderEstadisticas() {
+    const el = document.getElementById("view-estadisticas");
+    const T = D.temporadas[temporada], R = T.resumen;
+    const sum = a => a[0] + a[1] + a[2];
+    const maxL = Math.max(...R.personas.map(p => sum(p.liga))) || 1;
+    const maxE = Math.max(...R.personas.map(p => sum(p.euro))) || 1;
+    const euroLbl = T.actual ? "Champions y Copa" : "Champions";
+    const personas = R.personas.map(p => {
+      const d = Math.abs(p.delta) < 0.25 ? "±0" : (p.delta > 0 ? "+" : "") + String(p.delta).replace(".", ",");
+      let prog = "";
+      if (T.actual) {
+        const ido = T.partidos.filter(m => jugado(m) && m.who.indexOf(p.nombre) >= 0).length;
+        prog = `<div class="prog"><span>Ha ido a ${ido} de ${p.total}</span><span class="track"><i style="width:${(ido / p.total * 100).toFixed(0)}%"></i></span></div>`;
+      }
+      return `
+        <div class="person">
+          <div class="ph"><strong>${esc(p.nombre)}</strong><span>Paga ${p.paga}</span></div>
+          <div class="num"><b>${p.total}</b><span>entradas · ${String(p.pct).replace(".", ",")}%</span><span class="delta">${d} vs cuota</span></div>
+          ${prog}
+          <div class="blk"><span>LaLiga <b>${sum(p.liga)}</b></span>${bar(p.liga, maxL)}</div>
+          <div class="blk"><span>${euroLbl} <b>${sum(p.euro)}</b></span>${bar(p.euro, maxE)}</div>
+        </div>`;
+    }).join("");
+    const matriz = `
+      <table class="matrix">
+        <thead><tr><th></th>${PEOPLE.map(p => `<th>${esc(p.slice(0, 3))}</th>`).join("")}</tr></thead>
+        <tbody>${PEOPLE.map(a => `<tr><th scope="row">${esc(a)}</th>${PEOPLE.map(b => a === b ? '<td class="dash">·</td>' : (v => `<td${v >= 6 ? ' class="hi"' : ""}>${v}</td>`)(R.parejas[a + "|" + b])).join("")}</tr>`).join("")}</tbody>
+      </table>`;
+    const comps = Object.keys(R.porComp).map(c => `${R.porComp[c]} de ${COMP[c]}`).join(", ");
+    el.innerHTML = `
+      <header class="page-head">
+        <h1 id="t-est">Estadísticas</h1>
+        <p>Cómo queda el reparto de las entradas.</p>
+      </header>
+      <div class="seg" role="group" aria-label="Temporada">
+        ${["2627", "2526"].map(k => `<button class="opt" type="button" data-temp="${k}" aria-pressed="${k === temporada}">${D.temporadas[k].nombre}${D.temporadas[k].actual ? "" : " (cerrada)"}</button>`).join("")}
+      </div>
+      <div class="tiles">
+        <div class="tile"><b>${R.partidos}</b><span>partidos</span></div>
+        <div class="tile"><b>${R.entradas}</b><span>entradas</span></div>
+        <div class="tile"><b>${T.actual ? T.partidos.filter(jugado).length : R.partidos}</b><span>jugados</span></div>
+      </div>
+      <div class="panel">
+        <h2>Reparto por persona</h2>
+        ${personas}
+        <div class="legend"><span><i style="background:var(--s1)"></i>Partidazo</span><span><i style="background:var(--s2)"></i>Medio</span><span><i style="background:var(--s3)"></i>Normal</span></div>
+      </div>
+      <div class="panel">
+        <h2>Con quién va cada uno</h2>
+        ${matriz}
+      </div>
+      ${T.historia ? `<div class="panel"><h2>Cómo fue aquel sorteo</h2><ul class="notes">${T.historia.map(h => `<li><b>${esc(h[0])}</b>${esc(h[1])}</li>`).join("")}</ul></div>` : ""}
+      ${T.actual ? "" : `<div><p class="section-label">Partidos de ${T.nombre}</p><div class="list">${T.partidos.slice().reverse().map(m => miniCard(m, { past: true, season: temporada })).join("")}</div></div>`}
+      <p class="foot">${comps}. Pablo y Víctor pagan 1/3 cada uno; Jorge y Alberto, 1/6. LaLiga se reparte por niveles; Champions y Copa, por cuota total.</p>`;
+  }
+
+  // ---------- Hoja de detalle ----------
+  const sheet = document.getElementById("sheet");
+  const scrim = document.getElementById("scrim");
+  let lastFocus = null;
+
+  function openSheet(id, season) {
+    const T = D.temporadas[season || "2627"];
+    const m = T.partidos.find(x => x.id === id);
+    if (!m) return;
+    const actual = T.actual;
+    const facts = [];
+    facts.push(`<div class="fact">${ICON.clock}<div><strong>${cuando(m).replace(/<\/?b>/g, "")}</strong><small>${actual ? (jugado(m) ? "Jugado" : cuenta(m)) : esc(m.fecha)}</small></div></div>`);
+    facts.push(`<div class="fact">${ICON.users}<div><strong>Van ${esc(y(m.who))}</strong><small>${m.seats === 1 ? "Solo hay una entrada" : "Dos entradas"}</small></div></div>`);
+    facts.push(`<div class="fact">${ICON.trophy}<div><strong>${teorico(m) && actual ? "Nivel provisional" : "Nivel " + m.nivel + " · " + NIVEL[m.nivel]}</strong><small>${COMP[m.comp]} · ${esc(m.ronda)}</small></div></div>`);
+    if (actual && !teorico(m)) {
+      const a = antes(m), d = tras(m);
+      const linea = a ? (a.who ? (m.who.indexOf(a.who) >= 0 ? `Los tiene ${esc(a.who)}, que va.` : `Los tiene ${esc(a.who)} y se los da a ${esc(o(m.who))}.`) : "Antes: por decidir quién los tiene.") : "Primer partido de la temporada.";
+      facts.push(`<div class="fact">${ICON.ticket}<div><strong>${d.sig ? "Después se los queda " + (d.who ? esc(d.who) : "por decidir") : "Último partido de la temporada"}</strong><small>${linea}${d.sig ? " " + esc(d.porque) : ""}</small></div></div>`);
+    }
+    if (m.aviso || m.nota) facts.push(`<div class="fact">${ICON.alert}<div><strong>${esc(m.aviso || m.nota)}</strong>${m.aviso && m.nota ? `<small>${esc(m.nota)}</small>` : ""}</div></div>`);
+    sheet.innerHTML = `
+      <div class="grab"></div>
+      <div class="top">
+        <div>
+          <div class="eyebrow">${COMP[m.comp]} · Temporada ${T.nombre}</div>
+          <h2 id="sheet-title">${esc(m.rival)}</h2>
+        </div>
+        <button class="close" type="button" data-close aria-label="Cerrar">${ICON.x}</button>
+      </div>
+      <div class="facts">${facts.join("")}</div>`;
+    lastFocus = document.activeElement;
+    clearTimeout(sheetTimer);
+    scrim.hidden = false; sheet.hidden = false;
+    void sheet.offsetWidth; // fuerza el estilo inicial para que se vea la transición
+    scrim.classList.add("open"); sheet.classList.add("open");
+    sheet.querySelector("[data-close]").focus();
+  }
+  let sheetTimer = 0;
+  function closeSheet() {
+    scrim.classList.remove("open"); sheet.classList.remove("open");
+    clearTimeout(sheetTimer);
+    sheetTimer = setTimeout(() => { scrim.hidden = true; sheet.hidden = true; }, 280);
+    if (lastFocus) lastFocus.focus();
+  }
+
+  // ---------- Navegación ----------
+  const TABS = ["inicio", "calendario", "estadisticas"];
+  function route() {
+    const t = TABS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : "inicio";
+    TABS.forEach(k => { document.getElementById("view-" + k).hidden = k !== t; });
+    document.querySelectorAll(".tabbar a").forEach(a => a.setAttribute("aria-current", a.dataset.tab === t ? "page" : "false"));
+    window.scrollTo(0, 0);
+  }
+  function renderAll() {
+    S.partidos.forEach(m => delete m._t);
+    renderInicio(); renderCalendario(); renderEstadisticas();
+  }
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-open],[data-close],[data-yo],[data-filtro],[data-temp],[data-jugados]");
+    if (!t) { if (e.target === scrim) closeSheet(); return; }
+    if (t.dataset.open) openSheet(t.dataset.open, t.dataset.season);
+    else if (t.hasAttribute("data-close")) closeSheet();
+    else if (t.dataset.yo) setYo(t.dataset.yo);
+    else if (t.hasAttribute("data-filtro")) { filtro = t.dataset.filtro || null; renderCalendario(); }
+    else if (t.dataset.temp) { temporada = t.dataset.temp; renderEstadisticas(); }
+    else if (t.hasAttribute("data-jugados")) { verJugados = !verJugados; renderCalendario(); }
   });
+  scrim.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
+  window.addEventListener("hashchange", route);
+
+  // Las vistas dependen de la hora: se recalculan cada minuto y al volver a la pestaña.
+  setInterval(renderAll, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) renderAll(); });
+
+  renderAll();
+  route();
 })();
 </script>
-</body></html>
+</body>
+</html>

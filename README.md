@@ -5,9 +5,9 @@ Jorge y Alberto**. Publicada en Cloudflare (dominio personal ulpio.app):
 
 **https://bernabeu.ulpio.app/**
 
-> `index.html` es un **fichero generado**. No lo edites a mano: los totales, los
-> porcentajes, la matriz de parejas y varias frases de las reglas se calculan a
-> partir de los datos. Si lo tocas directamente, la página empieza a mentir.
+> `index.html` es un **fichero generado**. No lo edites a mano: es `plantilla.html`
+> con los datos dentro. Para cambiar la página, edita `plantilla.html`; para cambiar
+> quién va, `sorteo.py`. Después, `python3 build.py`.
 
 ## Dónde se publica
 
@@ -15,15 +15,15 @@ La web vive en **https://bernabeu.ulpio.app** (Cloudflare, cuenta personal). La 
 antigua de GitHub Pages (`docs/index.html`) solo redirige ahí.
 
 - `publicar.sh` copia `index.html` a `public/` y lo despliega con Wrangler (`wrangler.jsonc`).
-- El workflow **Publicar** despliega cuando cambia `index.html` en `main`; el cron nocturno
-  despliega él mismo cuando commitea cambios.
+- El workflow **Publicar** despliega cuando cambia `index.html` en `main`; el cron del
+  calendario despliega él mismo cuando commitea cambios.
 - Ambos usan el secreto `CLOUDFLARE_API_TOKEN` (token "Bernabeu" de Cloudflare, plantilla
   Edit Cloudflare Workers sobre `ulpio.app`). **Caduca en diciembre de 2027**: crear uno nuevo
   y guardarlo con `gh secret set CLOUDFLARE_API_TOKEN --repo pablorenedolastra/Sorteo-Bernabeu`.
 
 ## Cómo está montado
 
-Las fechas y horas **se actualizan solas cada noche**. Un workflow de GitHub
+Las fechas y horas **se actualizan solas dos veces al día** (03:17 y 13:17 UTC). Un workflow de GitHub
 Actions pregunta a [football-data.org](https://www.football-data.org/) cuándo se
 juega cada partido, actualiza `calendario.json`, regenera `index.html` y lo
 commitea si algo ha cambiado. Todo Python sin dependencias externas, solo la
@@ -33,7 +33,7 @@ Los datos viven en tres ficheros, con un dueño claro cada uno:
 
 | Fichero | Qué es | Quién lo cambia |
 |---|---|---|
-| `calendario.json` | Los 29 partidos: fecha, hora, rival, nivel, asientos. | el cron, cada noche |
+| `calendario.json` | Los 29 partidos: fecha, hora, rival, nivel, asientos. | el cron, dos veces al día |
 | `reparto.json` | Quién va a cada partido, con `POST` ya aplicado. | `sorteo.py`, una vez por temporada |
 | `hist2526.json` | La temporada 2025/26, que ya es historia. | nadie |
 
@@ -44,7 +44,7 @@ Y los scripts:
 | `sorteo.py` | Celebra el sorteo. Escribe `reparto.json`. Se lanza **a mano**. |
 | `actualizar_calendario.py` | Pide las fechas a la API y actualiza `calendario.json`. Lo lanza el cron. |
 | `hist2526.py` | Datos de 2025/26. Escribe `hist2526.json`. |
-| `build.py` | Cruza los tres JSON y genera `index.html`. |
+| `build.py` | Cruza los tres JSON, precalcula los totales y los mete en `plantilla.html` para generar `index.html`. |
 | `test_actualizar.py` | Los tests. `python3 test_actualizar.py`, sin dependencias. |
 
 ```bash
@@ -282,18 +282,51 @@ igual que el Derbi y el Clásico en Liga.
 - Los cupos por bloque cuadran (`sorteo.py` lo asegura con `assert`).
 - El informe **Nivelado del bloque EURO** sale todo en `OK` (también con `assert`).
 - `hist2526.py` dice `¿coincide con el resumen del Excel? SÍ`.
-- Abre `index.html` y prueba las dos pestañas y los filtros.
+- Abre `index.html` y prueba las tres pestañas, el selector de persona, los filtros
+  y la hoja de detalle de un partido. Con `?ahora=2026-12-13T20:45` en la URL se
+  simula otra hora (sirve para comprobar el cambio de partido y los abonos).
 
 ## Detalles de la página
 
-- Dos pestañas: **2026/27** (por defecto) y **2025/26**. Enlace directo al
-  histórico con `#2526`.
-- Filtros por competición y por persona, independientes en cada temporada.
-- Modo claro/oscuro; sigue al sistema y hay botón para forzarlo.
+Es una app de móvil con el mismo estilo que la de la catequesis (columna de 520 px,
+barra de pestañas abajo, hoja de detalle). Tres pestañas:
+
+- **Próximo** (`#inicio`, por defecto): el próximo partido, quién va y los abonos. El
+  partido de hoy se enseña **hasta 30 minutos antes del inicio**; a partir de ahí sale
+  ya el siguiente. Si la hora no es firme (la fecha aún es un rango), se mantiene hasta
+  que acaba el rango. Arriba, "¿Quién eres?" guarda la persona en el navegador
+  (`localStorage`), la resalta y enseña su próximo partido.
+- **Calendario** (`#calendario`): los partidos que quedan, por meses, con filtro por
+  persona. Los jugados están plegados al final.
+- **Estadísticas** (`#estadisticas`): reparto por persona y nivel, cuánto lleva cada
+  uno, matriz de parejas, y la temporada 2025/26 con sus partidos.
+
+Todo lo que depende de la hora se calcula en el navegador al abrir la página y se
+recalcula cada minuto, así que no hace falta regenerar nada el día del partido.
+
+### Quién se queda los abonos
+
+Tras cada partido, los abonos se los queda:
+
+1. quien ha ido y **repite en el siguiente partido** (si repiten los dos, Pablo y luego Víctor);
+2. si nadie repite, **Pablo**, si ha ido;
+3. si Pablo no ha ido, **Víctor**, si ha ido;
+4. si no, queda **por decidir** (por ejemplo, van Jorge y Alberto y luego Pablo y Víctor).
+
+"Siguiente partido" quiere decir el siguiente con rival conocido: una eliminatoria
+"Rival por determinar" puede no jugarse nunca en el Bernabéu, así que no cuenta ni
+para el próximo partido ni para los abonos. Está en la función `tras()` de
+`plantilla.html`.
+
+- Colores del Madrid: solo morado y blanco (`--hero-bg`, `--navy`), con un beige suave
+  para resaltar (`--hl`). Nada de amarillos. Modo claro/oscuro: sigue al sistema.
+- El logo es `logo.svg`, un dibujo propio a línea de un jugador con el 5 y los brazos
+  abiertos (la celebración de Jude Bellingham), en una insignia vertical morada y blanca.
+  `build.py` lo mete en la cabecera y como favicon, porque `publicar.sh` solo sube `index.html`.
+- El escudo del Real Madrid no está en el repo: se enlaza desde Wikipedia (constante
+  `ESCUDO` en `plantilla.html`). Si un día no carga, la tarjeta sigue igual sin él.
 - Lleva `noindex, nofollow`: es pública pero no debe salir en buscadores.
-- Los colores no son decorativos: los niveles usan una rampa ordinal de un solo
-  tono y las competiciones una paleta categórica validada para daltonismo. Si
-  añades colores, mantén ese criterio.
+- Carga la fuente Plus Jakarta Sans de Google Fonts; si no llega, usa la del sistema.
 
 ## Fuentes de los datos
 
