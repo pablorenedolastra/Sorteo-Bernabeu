@@ -323,6 +323,13 @@ para el próximo partido ni para los abonos. Está en la función `tras()` de
 - El logo es `logo.svg`, un dibujo propio a línea de un jugador con el 5 y los brazos
   abiertos (la celebración de Jude Bellingham), en una insignia vertical morada y blanca.
   `build.py` lo mete en la cabecera y como favicon, porque `publicar.sh` solo sube `index.html`.
+- **Añadir a la pantalla de inicio**: botón bajo la cabecera (no sale si ya se abre como
+  app). En Android con Chrome lanza la instalación de un toque; en iPhone, que no lo
+  permite desde una web, abre una hoja con los pasos. Para eso la web lleva
+  `manifest.webmanifest`, `sw.js` (red primero: con conexión siempre se ve el calendario
+  al día) y los iconos `icon.svg` e `icon-*.png`, que `publicar.sh` sube junto a
+  `index.html`. Los iconos salen de `logo.svg` con `python3 iconos.py` (usa Google Chrome
+  sin ventana); hay que relanzarlo solo si cambia el logo.
 - El escudo del Real Madrid no está en el repo: se enlaza desde Wikipedia (constante
   `ESCUDO` en `plantilla.html`). Si un día no carga, la tarjeta sigue igual sin él.
 - Lleva `noindex, nofollow`: es pública pero no debe salir en buscadores.

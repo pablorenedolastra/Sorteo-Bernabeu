@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-title" content="Bernabéu">
 <title>Sorteo Bernabéu</title>
 <link rel="icon" href="data:image/svg+xml,/*FAVICON*/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -94,6 +97,20 @@ a { color: var(--blue); }
 .masthead h1 { margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
 .masthead .course { font-size: 14px; color: var(--muted); font-weight: 500; }
 .section-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+
+/* Botón de instalar */
+.install {
+  display: inline-flex; align-items: center; gap: 8px; justify-self: start; border: 0; cursor: pointer;
+  font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 999px;
+  background: var(--blue-soft); color: var(--blue-ink);
+}
+.install svg { width: 16px; height: 16px; }
+.steps-title { margin: 18px 0 8px; font-size: 13px; font-weight: 800; color: var(--blue-ink); }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: paso; display: grid; gap: 12px; }
+.steps li { counter-increment: paso; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 14px; }
+.steps li::before { content: counter(paso); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: var(--blue-soft); color: var(--blue-ink); }
+.steps svg.inline { width: 16px; height: 16px; vertical-align: -3px; color: var(--blue); }
+.sheet .lead { margin: 0; color: var(--muted); font-size: 14px; }
 
 /* Selector de persona */
 .me { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -353,6 +370,9 @@ a { color: var(--blue); }
     up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
     trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+    share: '<svg class="inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Compartir"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>',
+    dots: '<svg class="inline" viewBox="0 0 24 24" fill="currentColor" aria-label="menú"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
     alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>'
   };
 
@@ -562,7 +582,7 @@ a { color: var(--blue); }
   function renderInicio() {
     const el = document.getElementById("view-inicio");
     const m = proximo();
-    let html = masthead() + selectorYo();
+    let html = masthead() + (puedeInstalar() ? `<button class="install" type="button" data-install>${ICON.phone} Añadir a la pantalla de inicio</button>` : "") + selectorYo();
     if (!m) {
       el.innerHTML = html + `<p class="empty">No quedan partidos esta temporada. Toca esperar al sorteo de la siguiente.</p>`;
       return;
@@ -683,6 +703,56 @@ a { color: var(--blue); }
       <p class="foot">${comps}. Pablo y Víctor pagan 1/3 cada uno; Jorge y Alberto, 1/6. LaLiga se reparte por niveles; Champions y Copa, por cuota total.</p>`;
   }
 
+  // ---------- Añadir a la pantalla de inicio ----------
+  // Android (Chrome) deja instalarla con un toque: se guarda el aviso del navegador y el
+  // botón lo lanza. iPhone no lo permite desde una web, así que el botón enseña los pasos.
+  let installPrompt = null;
+  const instalada = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const puedeInstalar = () => !instalada();
+  const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = () => /Android/.test(navigator.userAgent);
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; });
+  window.addEventListener("appinstalled", () => { installPrompt = null; renderInicio(); });
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
+  const pasosIOS = `
+    <p class="steps-title">iPhone</p>
+    <ol class="steps">
+      <li><span>Abre esta página en <strong>Safari</strong>. Si vienes de WhatsApp, toca los tres puntos y elige «Abrir en Safari».</span></li>
+      <li><span>Toca el botón <strong>Compartir</strong> ${ICON.share} de abajo.</span></li>
+      <li><span>Baja, elige <strong>Añadir a pantalla de inicio</strong> y luego <strong>Añadir</strong>.</span></li>
+    </ol>`;
+  const pasosAndroid = `
+    <p class="steps-title">Android</p>
+    <ol class="steps">
+      <li><span>Abre esta página en <strong>Chrome</strong>. Si vienes de WhatsApp, toca los tres puntos y elige «Abrir en Chrome».</span></li>
+      <li><span>Toca el menú ${ICON.dots} de arriba a la derecha.</span></li>
+      <li><span>Elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</span></li>
+    </ol>`;
+
+  async function instalar() {
+    if (installPrompt) {
+      const p = installPrompt; installPrompt = null;
+      p.prompt();
+      try { await p.userChoice; } catch (e) {}
+      return;
+    }
+    const pasos = isAndroid() ? pasosAndroid : isIOS() ? pasosIOS : pasosIOS + pasosAndroid;
+    abrirHoja(`
+      <div class="grab"></div>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Acceso directo</div>
+          <h2 id="sheet-title">Añadir a la pantalla de inicio</h2>
+          <p class="lead">Queda con su icono y se abre como una app.</p>
+        </div>
+        <button class="close" type="button" data-close aria-label="Cerrar">${ICON.x}</button>
+      </div>
+      ${pasos}`);
+  }
+
   // ---------- Hoja de detalle ----------
   const sheet = document.getElementById("sheet");
   const scrim = document.getElementById("scrim");
@@ -703,7 +773,7 @@ a { color: var(--blue); }
       facts.push(`<div class="fact">${ICON.ticket}<div><strong>${d.sig ? "Después se los queda " + (d.who ? esc(d.who) : "por decidir") : "Último partido de la temporada"}</strong><small>${linea}${d.sig ? " " + esc(d.porque) : ""}</small></div></div>`);
     }
     if (m.aviso || m.nota) facts.push(`<div class="fact">${ICON.alert}<div><strong>${esc(m.aviso || m.nota)}</strong>${m.aviso && m.nota ? `<small>${esc(m.nota)}</small>` : ""}</div></div>`);
-    sheet.innerHTML = `
+    abrirHoja(`
       <div class="grab"></div>
       <div class="top">
         <div>
@@ -712,7 +782,10 @@ a { color: var(--blue); }
         </div>
         <button class="close" type="button" data-close aria-label="Cerrar">${ICON.x}</button>
       </div>
-      <div class="facts">${facts.join("")}</div>`;
+      <div class="facts">${facts.join("")}</div>`);
+  }
+  function abrirHoja(html) {
+    sheet.innerHTML = html;
     lastFocus = document.activeElement;
     clearTimeout(sheetTimer);
     scrim.hidden = false; sheet.hidden = false;
@@ -742,6 +815,7 @@ a { color: var(--blue); }
   }
 
   document.addEventListener("click", e => {
+    if (e.target.closest("[data-install]")) { instalar(); return; }
     const t = e.target.closest("[data-open],[data-close],[data-yo],[data-filtro],[data-temp],[data-jugados]");
     if (!t) { if (e.target === scrim) closeSheet(); return; }
     if (t.dataset.open) openSheet(t.dataset.open, t.dataset.season);
