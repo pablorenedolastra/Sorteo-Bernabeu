@@ -1,0 +1,9 @@
+// Publica la web en https://bernabeu.ulpio.app (Cloudflare, cuenta personal).
+// public/ se rellena antes de desplegar: ver .github/workflows/publicar.yml.
+{
+  "name": "bernabeu",
+  "account_id": "34d0543f6b37a3dee45d7e8bb3c9209f",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "bernabeu.ulpio.app", "custom_domain": true }]
+}

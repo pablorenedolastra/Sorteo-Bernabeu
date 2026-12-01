@@ -1,2 +1,5 @@
 hist2526.json
 __pycache__/
+public/
+.wrangler/
+node_modules/

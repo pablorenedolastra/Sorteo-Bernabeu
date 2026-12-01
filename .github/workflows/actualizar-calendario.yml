@@ -55,11 +55,13 @@ jobs:
       # Solo se commitea si algo ha cambiado de verdad. Sin esta condición serían
       # 365 commits vacíos al año.
       - name: Commitear si hay cambios
+        id: commit
         run: |
           if git diff --quiet -- calendario.json index.html; then
             echo "sin cambios: no hay nada que commitear"
             exit 0
           fi
+          echo "cambios=si" >> "$GITHUB_OUTPUT"
           resumen=$(grep -c '^  cambio' /tmp/salida.txt || true)
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -70,3 +72,15 @@ jobs:
             grep -E '^  (cambio|aviso)' /tmp/salida.txt || echo "(sin detalle)"
           } | git commit -F -
           git push
+
+      # Los commits del bot no lanzan el workflow Publicar, así que se despliega aquí.
+      - uses: actions/setup-node@v4
+        if: steps.commit.outputs.cambios == 'si'
+        with:
+          node-version: "22"
+
+      - name: Publicar en bernabeu.ulpio.app
+        if: steps.commit.outputs.cambios == 'si'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: ./publicar.sh

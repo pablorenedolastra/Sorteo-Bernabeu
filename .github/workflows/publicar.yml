@@ -1,0 +1,27 @@
+name: Publicar
+
+# Despliega la web en https://bernabeu.ulpio.app cuando cambia index.html en main
+# (cambios hechos a mano). Los cambios del cron se publican desde su propio job,
+# porque los commits del bot no lanzan otros workflows.
+on:
+  push:
+    branches: [main]
+    paths: [index.html, wrangler.jsonc, publicar.sh]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Desplegar en Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: ./publicar.sh

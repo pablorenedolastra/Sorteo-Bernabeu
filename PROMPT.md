@@ -1,6 +1,6 @@
 Trabajas en el repo `pablorenedolastra/Sorteo-Bernabeu`, que publica por GitHub
 Pages la web del sorteo de los dos abonos del Bernabéu que compartimos Pablo,
-Víctor, Jorge y Alberto: https://pablorenedolastra.github.io/Sorteo-Bernabeu/
+Víctor, Jorge y Alberto: https://bernabeu.ulpio.app/
 
 Antes de tocar nada, lee el `README.md` del repo: explica el modelo del sorteo
 (dos bloques independientes, cuotas por nivel en Liga, cuota total en

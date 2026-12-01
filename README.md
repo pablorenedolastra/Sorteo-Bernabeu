@@ -1,13 +1,25 @@
 # Sorteo Bernabéu
 
 Web de consulta del reparto de los dos abonos del Bernabéu entre **Pablo, Víctor,
-Jorge y Alberto**. Publicada en GitHub Pages:
+Jorge y Alberto**. Publicada en Cloudflare (dominio personal ulpio.app):
 
-**https://pablorenedolastra.github.io/Sorteo-Bernabeu/**
+**https://bernabeu.ulpio.app/**
 
 > `index.html` es un **fichero generado**. No lo edites a mano: los totales, los
 > porcentajes, la matriz de parejas y varias frases de las reglas se calculan a
 > partir de los datos. Si lo tocas directamente, la página empieza a mentir.
+
+## Dónde se publica
+
+La web vive en **https://bernabeu.ulpio.app** (Cloudflare, cuenta personal). La dirección
+antigua de GitHub Pages (`docs/index.html`) solo redirige ahí.
+
+- `publicar.sh` copia `index.html` a `public/` y lo despliega con Wrangler (`wrangler.jsonc`).
+- El workflow **Publicar** despliega cuando cambia `index.html` en `main`; el cron nocturno
+  despliega él mismo cuando commitea cambios.
+- Ambos usan el secreto `CLOUDFLARE_API_TOKEN` (token "Bernabeu" de Cloudflare, plantilla
+  Edit Cloudflare Workers sobre `ulpio.app`). **Caduca en diciembre de 2027**: crear uno nuevo
+  y guardarlo con `gh secret set CLOUDFLARE_API_TOKEN --repo pablorenedolastra/Sorteo-Bernabeu`.
 
 ## Cómo está montado
 
