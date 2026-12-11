@@ -133,6 +133,28 @@ open "/Applications/Python 3.13/Install Certificates.command"
 O, como parche puntual, `SSL_CERT_FILE=/etc/ssl/cert.pem` delante del comando.
 En GitHub Actions no pasa: el runner de Ubuntu trae su almacén configurado.
 
+## Cambios de partido desde la web
+
+Cuando alguien no puede ir a un partido y se lo da a otro, se apunta en la propia web con
+**Cambiar partido** (portada, o "Cambiar este partido" en la ficha de cada partido): quién
+eres, a qué partido no puedes ir, a quién se lo das y qué partido te da a cambio. Si aún no
+está claro cuál, queda como **deuda** de quien recibe el partido con quien lo cede, sale en
+"Deudas pendientes" en la portada y se salda más tarde con **Saldar**, eligiendo el partido.
+
+- Se guardan en Cloudflare KV (namespace `CAMBIOS`, clave `cambios-2627`) a través de
+  `worker.js`, que solo atiende `/api/cambios`; el resto de la web sigue siendo estática.
+- **No tocan `reparto.json` ni `POST`**: la web aplica los cambios encima del reparto del
+  sorteo al abrirse, y con ellos recalcula quién va, los abonos y las estadísticas. El cron
+  del calendario puede regenerar `index.html` sin perder nada.
+- Nada se borra: **Deshacer** (en Estadísticas, "Cambios de la temporada") marca el cambio
+  como anulado y queda en el historial.
+- No hay contraseña: cualquiera con el enlace puede apuntar o deshacer un cambio.
+- Si un cambio debe quedar fijo para siempre en el repo, se puede pasar a `POST` y luego
+  deshacerlo en la web, para no aplicarlo dos veces.
+- En local: `npx wrangler dev` (con `public/` rellena) levanta la web con un KV simulado.
+  Abriendo `index.html` a pelo no hay API y el botón sale desactivado.
+- Para la temporada que viene, cambia `KEY` en `worker.js` (por ejemplo `cambios-2728`).
+
 ## Las reglas del reparto
 
 Quién paga qué: **Pablo 1/3, Víctor 1/3, Jorge 1/6, Alberto 1/6**. Las entradas se

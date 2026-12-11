@@ -6,7 +6,7 @@ name: Publicar
 on:
   push:
     branches: [main]
-    paths: [index.html, manifest.webmanifest, sw.js, "icon*", wrangler.jsonc, publicar.sh]
+    paths: [index.html, worker.js, manifest.webmanifest, sw.js, "icon*", wrangler.jsonc, publicar.sh]
   workflow_dispatch:
 
 concurrency:

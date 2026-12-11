@@ -1,9 +1,13 @@
 // Publica la web en https://bernabeu.ulpio.app (Cloudflare, cuenta personal).
 // public/ se rellena antes de desplegar: ver .github/workflows/publicar.yml.
+// worker.js solo atiende /api/cambios (cambios de partido entre personas, en KV);
+// todo lo demás son los ficheros estáticos de public/.
 {
   "name": "bernabeu",
   "account_id": "34d0543f6b37a3dee45d7e8bb3c9209f",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public" },
+  "main": "worker.js",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [{ "binding": "CAMBIOS", "id": "155e264a79fe4210b7b4e4fde3383111" }],
   "routes": [{ "pattern": "bernabeu.ulpio.app", "custom_domain": true }]
 }
