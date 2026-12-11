@@ -569,8 +569,9 @@ a { color: var(--blue); }
   }
   function describe(c) {
     const p = porId(c.partido), v = c.vuelta && porId(c.vuelta);
-    const ida = `${c.para} va al partido contra ${etiqueta(p)} en lugar de ${c.de}`;
-    return v ? `${ida}; a cambio, ${c.de} va contra ${etiqueta(v)} en lugar de ${c.para}.`
+    const va = m => futuro(m) ? "va" : "fue";
+    const ida = `${c.para} ${va(p)} al partido contra ${etiqueta(p)} en lugar de ${c.de}`;
+    return v ? `${ida}; a cambio, ${c.de} ${va(v)} contra ${etiqueta(v)} en lugar de ${c.para}.`
              : `${ida}. ${c.para} le debe un partido a ${c.de}.`;
   }
 
@@ -604,17 +605,23 @@ a { color: var(--blue); }
   // F guarda lo elegido mientras la hoja está abierta; cada elección repinta la hoja.
   let F = null;
   const opcion = (m, sel) => `<option value="${m.id}"${m.id === sel ? " selected" : ""}>${esc(cuandoCorto(m))} · ${esc(m.rival)} · ${NIVEL[m.nivel]}</option>`;
-  // Partidos a los que `p` va y que aún no se han jugado (sin los teóricos).
-  const misFuturos = p => REALES.filter(m => futuro(m) && m.who.indexOf(p) >= 0);
+  // Lista de partidos agrupada: primero los próximos y luego los ya jugados, del más reciente al más antiguo.
+  const opciones = (list, sel) => {
+    const prox = list.filter(futuro), jug = list.filter(m => !futuro(m)).reverse();
+    const grupo = (t, l) => l.length ? `<optgroup label="${t}">${l.map(m => opcion(m, sel)).join("")}</optgroup>` : "";
+    return grupo("Próximos", prox) + grupo("Ya jugados", jug);
+  };
+  // Partidos a los que va `p`, jugados o no (sin los teóricos).
+  const misPartidos = p => REALES.filter(m => m.who.indexOf(p) >= 0);
   // Partidos que `para` puede devolver a `de`: va `para` y no va `de`.
-  const devolvibles = (de, para, salvo) => REALES.filter(m => futuro(m) && m.id !== salvo && m.who.indexOf(para) >= 0 && m.who.indexOf(de) < 0);
+  const devolvibles = (de, para, salvo) => REALES.filter(m => m.id !== salvo && m.who.indexOf(para) >= 0 && m.who.indexOf(de) < 0);
 
   function abrirCambio(pre) {
     F = Object.assign({ de: yo, partido: "", para: "", vuelta: "", motivo: "", error: "", enviando: false }, pre || {});
     abrirHoja(htmlCambio());
   }
   function htmlCambio() {
-    const mios = F.de ? misFuturos(F.de) : [];
+    const mios = F.de ? misPartidos(F.de) : [];
     // Si se abre desde un partido sin saber quién eres, el partido se guarda hasta que lo elijas.
     if (F.de && F.partido && !mios.some(m => m.id === F.partido)) F.partido = "";
     const p = F.de && F.partido && porId(F.partido);
@@ -625,9 +632,10 @@ a { color: var(--blue); }
     const v = F.vuelta && porId(F.vuelta);
     const listo = F.de && p && F.para;
     let resumenTxt = "";
+    const va = m => futuro(m) ? "va" : "fue";
     if (listo) resumenTxt = v
-      ? `<p class="resumen"><b>${esc(F.para)}</b> va contra ${esc(etiqueta(p))} en lugar de ${esc(F.de)}. A cambio, <b>${esc(F.de)}</b> va contra ${esc(etiqueta(v))} en lugar de ${esc(F.para)}.</p>`
-      : `<p class="resumen debe"><b>${esc(F.para)}</b> va contra ${esc(etiqueta(p))} en lugar de ${esc(F.de)} y queda como <b>deuda</b>: ${esc(F.para)} le debe un partido a ${esc(F.de)}.</p>`;
+      ? `<p class="resumen"><b>${esc(F.para)}</b> ${va(p)} contra ${esc(etiqueta(p))} en lugar de ${esc(F.de)}. A cambio, <b>${esc(F.de)}</b> ${va(v)} contra ${esc(etiqueta(v))} en lugar de ${esc(F.para)}.</p>`
+      : `<p class="resumen debe"><b>${esc(F.para)}</b> ${va(p)} contra ${esc(etiqueta(p))} en lugar de ${esc(F.de)} y queda como <b>deuda</b>: ${esc(F.para)} le debe un partido a ${esc(F.de)}.</p>`;
     const seg = (name, list, sel) => `<div class="seg">${list.map(x => `<button class="opt" type="button" data-f="${name}" data-v="${esc(x)}" aria-pressed="${x === sel}">${esc(x)}</button>`).join("")}</div>`;
     return `
       <div class="grab"></div>
@@ -639,20 +647,20 @@ a { color: var(--blue); }
         <button class="close" type="button" data-close aria-label="Cerrar">${ICON.x}</button>
       </div>
       <div class="form">
-        <div class="field"><span class="lbl">¿Quién eres?</span>${seg("de", PEOPLE, F.de)}</div>
+        <div class="field"><span class="lbl">¿Quién no puede ir?</span>${seg("de", PEOPLE, F.de)}</div>
         ${F.de ? `<div class="field">
-          <label for="f-partido">¿A qué partido no puedes ir?</label>
-          ${mios.length ? `<select id="f-partido" data-f="partido"><option value="">Elige el partido</option>${mios.map(m => opcion(m, F.partido)).join("")}</select>`
-                        : `<p class="hint">${esc(F.de)} no tiene partidos pendientes.</p>`}
+          <label for="f-partido">¿A qué partido no puede ir ${esc(F.de)}?</label>
+          ${mios.length ? `<select id="f-partido" data-f="partido"><option value="">Elige el partido</option>${opciones(mios, F.partido)}</select>`
+                        : `<p class="hint">${esc(F.de)} no tiene partidos.</p>`}
         </div>` : ""}
-        ${p ? `<div class="field"><span class="lbl">¿A quién se lo das?</span>${libres.length ? seg("para", libres, F.para) : `<p class="hint">Ya van todos los demás.</p>`}</div>` : ""}
+        ${p ? `<div class="field"><span class="lbl">¿A quién se lo da ${esc(F.de)}?</span>${libres.length ? seg("para", libres, F.para) : `<p class="hint">Ya van todos los demás.</p>`}</div>` : ""}
         ${F.para ? `<div class="field">
-          <label for="f-vuelta">¿Qué partido te da ${esc(F.para)} a cambio?</label>
+          <label for="f-vuelta">¿Qué partido le da ${esc(F.para)} a ${esc(F.de)} a cambio?</label>
           <select id="f-vuelta" data-f="vuelta">
             <option value="">Aún no está claro: queda como deuda</option>
-            ${vueltas.map(m => opcion(m, F.vuelta)).join("")}
+            ${opciones(vueltas, F.vuelta)}
           </select>
-          <p class="hint">${vueltas.length ? `Salen los partidos a los que va ${esc(F.para)} y tú no.` : `${esc(F.para)} no tiene ningún partido al que tú no vayas: quedará como deuda.`}</p>
+          <p class="hint">${vueltas.length ? `Salen los partidos, jugados o no, a los que va ${esc(F.para)} y no ${esc(F.de)}.` : `${esc(F.para)} no tiene ningún partido al que no vaya ${esc(F.de)}: quedará como deuda.`}</p>
         </div>
         <div class="field">
           <label for="f-motivo">Motivo (opcional)</label>
@@ -703,8 +711,8 @@ a { color: var(--blue); }
         <p class="hint">${esc(c.de)} le dio el partido contra ${esc(etiqueta(porId(c.partido)))}${c.motivo ? " (" + esc(c.motivo) + ")" : ""}.</p>
         <div class="field">
           <label for="f-vuelta">¿Con qué partido se salda?</label>
-          ${vueltas.length ? `<select id="f-vuelta" data-f="vuelta"><option value="">Elige el partido</option>${vueltas.map(m => opcion(m, F.vuelta)).join("")}</select>
-            <p class="hint">Salen los partidos a los que va ${esc(c.para)} y no ${esc(c.de)}. ${esc(c.de)} irá en su lugar.</p>`
+          ${vueltas.length ? `<select id="f-vuelta" data-f="vuelta"><option value="">Elige el partido</option>${opciones(vueltas, F.vuelta)}</select>
+            <p class="hint">Salen los partidos, jugados o no, a los que va ${esc(c.para)} y no ${esc(c.de)}. ${esc(c.de)} irá en su lugar.</p>`
             : `<p class="hint">Ahora mismo no hay ningún partido al que vaya ${esc(c.para)} y no ${esc(c.de)}.</p>`}
         </div>
         ${F.error ? `<p class="err">${esc(F.error)}</p>` : ""}
@@ -1094,7 +1102,7 @@ a { color: var(--blue); }
         <button class="close" type="button" data-close aria-label="Cerrar">${ICON.x}</button>
       </div>
       <div class="facts">${facts.join("")}</div>
-      ${actual && !teorico(m) && futuro(m) && api === "ok" ? `<div class="form"><button class="btn light wide" type="button" data-cambiar="${m.id}">${ICON.swap} Cambiar este partido</button></div>` : ""}`);
+      ${actual && !teorico(m) && api === "ok" ? `<div class="form"><button class="btn light wide" type="button" data-cambiar="${m.id}">${ICON.swap} Cambiar este partido</button></div>` : ""}`);
   }
   function abrirHoja(html) {
     sheet.innerHTML = html;
