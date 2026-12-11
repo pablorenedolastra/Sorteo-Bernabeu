@@ -312,7 +312,7 @@ igual que el Derbi y el Clásico en Liga.
 ## Detalles de la página
 
 Es una app de móvil con el mismo estilo que la de la catequesis (columna de 520 px,
-barra de pestañas abajo, hoja de detalle). Cuatro pestañas (la cuarta, **Cambios**, se explica arriba):
+barra de pestañas abajo, hoja de detalle). Cuatro pestañas (la segunda, **Cambios**, se explica arriba):
 
 - **Próximo** (`#inicio`, por defecto): el próximo partido, quién va y los abonos. El
   partido de hoy se enseña **hasta 30 minutos antes del inicio**; a partir de ahí sale
