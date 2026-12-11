@@ -257,7 +257,9 @@ a { color: var(--blue); }
   border-top: 1px solid var(--line);
   padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
-.tabbar nav { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tabbar nav { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tabbar .ti { position: relative; display: block; width: 22px; height: 22px; }
+.tabbar .badge { position: absolute; top: -4px; right: -9px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--warn); color: #fff; font-size: 10.5px; font-style: normal; font-weight: 800; line-height: 16px; text-align: center; }
 .tabbar a { display: grid; justify-items: center; gap: 2px; padding: 6px; border-radius: 12px; text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 700; }
 .tabbar a svg { width: 22px; height: 22px; }
 .tabbar a[aria-current="page"] { color: var(--blue-ink); background: var(--blue-soft); }
@@ -283,6 +285,38 @@ a { color: var(--blue); }
 .sheet .fact svg { color: var(--blue); }
 .sheet .fact small { color: var(--muted); }
 
+/* Cambios de partido y deudas */
+.swap { display: grid; gap: 12px; }
+.swap .btn svg, .btn.small svg { width: 16px; height: 16px; }
+.btn.big { justify-self: stretch; justify-content: center; font-size: 16px; padding: 16px; border-radius: 14px; }
+.btn.big svg { width: 20px; height: 20px; }
+.debts { display: grid; gap: 8px; }
+.debt { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--warn-soft); border-radius: 14px; padding: 12px 14px; }
+.debt strong { display: block; font-size: 14px; font-weight: 800; color: var(--ink); }
+.debt small { display: block; font-size: 12.5px; color: var(--muted); }
+.btn.small { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.form { display: grid; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.field { display: grid; gap: 8px; }
+.field > label, .field > .lbl { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.field select, .field input {
+  width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; appearance: none; -webkit-appearance: none;
+}
+.field select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+.field .hint { font-size: 12.5px; color: var(--muted); margin: 0; }
+.resumen { margin: 0; font-size: 14px; background: var(--blue-soft); color: var(--blue-ink); border-radius: 12px; padding: 12px 14px; }
+.resumen.debe { background: var(--warn-soft); color: var(--ink); }
+.err { margin: 0; font-size: 13px; font-weight: 600; color: var(--warn); }
+.log { display: grid; gap: 0; }
+.log li { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.log li:first-child { border-top: 0; padding-top: 0; }
+.log li small { display: block; color: var(--muted); font-size: 12.5px; }
+.log li.off { opacity: .55; }
+.log li.off strong { text-decoration: line-through; }
+.log { margin: 0; padding: 0; }
+
 .foot { font-size: 12px; color: var(--muted); text-align: center; margin: 8px 0 0; }
 .foot a { color: var(--muted); }
 
@@ -297,6 +331,7 @@ a { color: var(--blue); }
   <section class="view" id="view-inicio" aria-labelledby="t-inicio"></section>
   <section class="view" id="view-calendario" aria-labelledby="t-cal" hidden></section>
   <section class="view" id="view-estadisticas" aria-labelledby="t-est" hidden></section>
+  <section class="view" id="view-cambios" aria-labelledby="t-cambios" hidden></section>
 </main>
 
 <div class="tabbar">
@@ -312,6 +347,10 @@ a { color: var(--blue); }
     <a href="#estadisticas" data-tab="estadisticas">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
       Estadísticas
+    </a>
+    <a href="#cambios" data-tab="cambios">
+      <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg><i class="badge" id="badge-deudas" hidden></i></span>
+      Cambios
     </a>
   </nav>
 </div>
@@ -373,7 +412,8 @@ a { color: var(--blue); }
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
     share: '<svg class="inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Compartir"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>',
     dots: '<svg class="inline" viewBox="0 0 24 24" fill="currentColor" aria-label="menú"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
-    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>'
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+    swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>'
   };
 
   // ---------- Persona elegida ----------
@@ -413,6 +453,231 @@ a { color: var(--blue); }
   // Para el próximo partido y los abonos solo cuentan los partidos con rival conocido:
   // una eliminatoria sin cruce puede no jugarse nunca en el Bernabéu.
   const REALES = S.partidos.filter(m => !teorico(m) && m.estado !== "CANCELLED");
+
+  // ---------- Cambios de partido entre personas ----------
+  // Se guardan en /api/cambios (worker.js, KV) y se aplican encima del reparto del sorteo,
+  // que viene en los datos y no se toca. Un cambio: `de` no puede ir a `partido` y se lo da
+  // a `para`; si `para` le devuelve otro partido, va en `vuelta`; si no, es una DEUDA.
+  const API = "/api/cambios";
+  const ordenP = (a, b) => PEOPLE.indexOf(a) - PEOPLE.indexOf(b);
+  S.partidos.forEach(m => { m.who0 = m.who.slice(); m.cambios = []; });
+  S.resumen0 = S.resumen;
+  let CAMBIOS = [];
+  let api = "cargando"; // cargando | ok | error
+  const porId = id => S.partidos.find(m => m.id === id);
+  const activos = () => CAMBIOS.filter(c => !c.anulado);
+  const deudas = () => activos().filter(c => !c.vuelta);
+  const cuandoCorto = m => tiempo(m).firme ? `${tiempo(m).dia.getDate()} ${shortMonth(tiempo(m).dia)}` : sinAnio(m.fecha);
+  const etiqueta = m => m ? `${m.rival} (${cuandoCorto(m)})` : "partido desconocido";
+  const futuro = m => !jugado(m) && now() < tiempo(m).corte;
+
+  function cambia(m, sale, entra, c) {
+    if (!m || m.who.indexOf(sale) < 0 || m.who.indexOf(entra) >= 0) return false;
+    m.who[m.who.indexOf(sale)] = entra;
+    m.cambios.push(c);
+    return true;
+  }
+  function aplicar() {
+    S.partidos.forEach(m => { m.who = m.who0.slice(); m.cambios = []; });
+    activos().forEach(c => {
+      cambia(porId(c.partido), c.de, c.para, c);
+      if (c.vuelta) cambia(porId(c.vuelta), c.para, c.de, c);
+    });
+    S.partidos.forEach(m => m.who.sort(ordenP));
+    S.resumen = resumen(S.partidos);
+  }
+  // Lo mismo que resumen() de build.py, para que las estadísticas cuenten los cambios.
+  function resumen(list) {
+    const tot = {}, liga = {}, euro = {}, pares = {};
+    PEOPLE.forEach(p => { tot[p] = 0; liga[p] = [0, 0, 0]; euro[p] = [0, 0, 0]; });
+    PEOPLE.forEach(a => PEOPLE.forEach(b => { if (a !== b) pares[a + "|" + b] = 0; }));
+    list.forEach(m => {
+      m.who.forEach(p => { tot[p]++; (m.bloque === "LIGA" ? liga : euro)[p][m.nivel - 1]++; });
+      if (m.who.length === 2) { pares[m.who[0] + "|" + m.who[1]]++; pares[m.who[1] + "|" + m.who[0]]++; }
+    });
+    const T = PEOPLE.reduce((s, p) => s + tot[p], 0);
+    const r1 = x => Math.round(x * 10) / 10;
+    return Object.assign({}, S.resumen0, {
+      entradas: T,
+      personas: S.resumen0.personas.map(p => {
+        const [n, d] = p.paga.split("/").map(Number);
+        const t = tot[p.nombre];
+        return Object.assign({}, p, { total: t, pct: r1(t / T * 100), delta: r1(t - n / d * T), liga: liga[p.nombre], euro: euro[p.nombre] });
+      }),
+      parejas: pares,
+    });
+  }
+  async function cargarCambios() {
+    try {
+      const r = await fetch(API, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      CAMBIOS = (await r.json()).cambios || [];
+      api = "ok";
+    } catch (e) {
+      api = "error";
+    }
+    aplicar();
+    renderAll();
+  }
+  async function enviar(body) {
+    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "No se ha podido guardar.");
+    CAMBIOS = j.cambios || [];
+    api = "ok";
+    aplicar();
+    renderAll();
+  }
+  function describe(c) {
+    const p = porId(c.partido), v = c.vuelta && porId(c.vuelta);
+    const ida = `${c.para} va al partido contra ${etiqueta(p)} en lugar de ${c.de}`;
+    return v ? `${ida}; a cambio, ${c.de} va contra ${etiqueta(v)} en lugar de ${c.para}.`
+             : `${ida}. ${c.para} le debe un partido a ${c.de}.`;
+  }
+
+  // ---------- Vista: Cambios ----------
+  // Botón principal para cambiar un partido, deudas pendientes e historial.
+  function renderCambios() {
+    const el = document.getElementById("view-cambios");
+    const ds = deudas();
+    const badge = document.getElementById("badge-deudas");
+    badge.hidden = !ds.length; badge.textContent = ds.length;
+    const deudasHtml = ds.length ? `<div class="debts">${ds.map(c => `
+      <div class="debt">
+        <div><strong>${esc(c.para)} le debe un partido a ${esc(c.de)}</strong><small>Por el partido contra ${esc(etiqueta(porId(c.partido)))}${c.motivo ? " · " + esc(c.motivo) : ""}</small></div>
+        <button class="btn small" type="button" data-saldar="${c.id}"${api !== "ok" ? " disabled" : ""}>Saldar</button>
+      </div>`).join("")}</div>` : `<p class="empty">Nadie debe ningún partido.</p>`;
+    const hist = CAMBIOS.slice().reverse().map(c => `
+      <li class="${c.anulado ? "off" : ""}"><div><strong>${esc(describe(c))}</strong><small>${esc(cap(fmt(new Date(c.creado), { day: "numeric", month: "long" })))}${c.motivo ? " · " + esc(c.motivo) : ""}${c.anulado ? " · Deshecho" : (c.saldado ? " · Deuda saldada" : "")}</small></div>
+      ${c.anulado ? "" : `<button class="btn small ghost" type="button" data-anular="${c.id}"${api !== "ok" ? " disabled" : ""}>Deshacer</button>`}</li>`).join("");
+    el.innerHTML = `
+      <header class="page-head">
+        <h1 id="t-cambios">Cambios</h1>
+        <p>Si no puedes ir a un partido, dáselo a otro.</p>
+      </header>
+      <button class="btn big" type="button" data-cambiar${api !== "ok" ? " disabled" : ""}>${ICON.swap} Cambiar partido</button>
+      ${api === "error" ? `<p class="err">Sin conexión con el servidor: ahora no se pueden ver ni guardar los cambios.</p>` : ""}
+      <div><p class="section-label">Deudas pendientes</p>${api === "cargando" ? `<p class="empty">Cargando…</p>` : deudasHtml}</div>
+      ${CAMBIOS.length ? `<div class="panel"><h2>Historial</h2><ul class="log">${hist}</ul></div>` : ""}`;
+  }
+
+  // ---------- Formulario: cambiar partido ----------
+  // F guarda lo elegido mientras la hoja está abierta; cada elección repinta la hoja.
+  let F = null;
+  const opcion = (m, sel) => `<option value="${m.id}"${m.id === sel ? " selected" : ""}>${esc(cuandoCorto(m))} · ${esc(m.rival)} · ${NIVEL[m.nivel]}</option>`;
+  // Partidos a los que `p` va y que aún no se han jugado (sin los teóricos).
+  const misFuturos = p => REALES.filter(m => futuro(m) && m.who.indexOf(p) >= 0);
+  // Partidos que `para` puede devolver a `de`: va `para` y no va `de`.
+  const devolvibles = (de, para, salvo) => REALES.filter(m => futuro(m) && m.id !== salvo && m.who.indexOf(para) >= 0 && m.who.indexOf(de) < 0);
+
+  function abrirCambio(pre) {
+    F = Object.assign({ de: yo, partido: "", para: "", vuelta: "", motivo: "", error: "", enviando: false }, pre || {});
+    abrirHoja(htmlCambio());
+  }
+  function htmlCambio() {
+    const mios = F.de ? misFuturos(F.de) : [];
+    // Si se abre desde un partido sin saber quién eres, el partido se guarda hasta que lo elijas.
+    if (F.de && F.partido && !mios.some(m => m.id === F.partido)) F.partido = "";
+    const p = F.de && F.partido && porId(F.partido);
+    const libres = p ? PEOPLE.filter(x => p.who.indexOf(x) < 0) : [];
+    if (F.para && libres.indexOf(F.para) < 0) F.para = "";
+    const vueltas = F.para ? devolvibles(F.de, F.para, F.partido) : [];
+    if (F.vuelta && !vueltas.some(m => m.id === F.vuelta)) F.vuelta = "";
+    const v = F.vuelta && porId(F.vuelta);
+    const listo = F.de && p && F.para;
+    let resumenTxt = "";
+    if (listo) resumenTxt = v
+      ? `<p class="resumen"><b>${esc(F.para)}</b> va contra ${esc(etiqueta(p))} en lugar de ${esc(F.de)}. A cambio, <b>${esc(F.de)}</b> va contra ${esc(etiqueta(v))} en lugar de ${esc(F.para)}.</p>`
+      : `<p class="resumen debe"><b>${esc(F.para)}</b> va contra ${esc(etiqueta(p))} en lugar de ${esc(F.de)} y queda como <b>deuda</b>: ${esc(F.para)} le debe un partido a ${esc(F.de)}.</p>`;
+    const seg = (name, list, sel) => `<div class="seg">${list.map(x => `<button class="opt" type="button" data-f="${name}" data-v="${esc(x)}" aria-pressed="${x === sel}">${esc(x)}</button>`).join("")}</div>`;
+    return `
+      <div class="grab"></div>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Cambio entre vosotros</div>
+          <h2 id="sheet-title">Cambiar partido</h2>
+        </div>
+        <button class="close" type="button" data-close aria-label="Cerrar">${ICON.x}</button>
+      </div>
+      <div class="form">
+        <div class="field"><span class="lbl">¿Quién eres?</span>${seg("de", PEOPLE, F.de)}</div>
+        ${F.de ? `<div class="field">
+          <label for="f-partido">¿A qué partido no puedes ir?</label>
+          ${mios.length ? `<select id="f-partido" data-f="partido"><option value="">Elige el partido</option>${mios.map(m => opcion(m, F.partido)).join("")}</select>`
+                        : `<p class="hint">${esc(F.de)} no tiene partidos pendientes.</p>`}
+        </div>` : ""}
+        ${p ? `<div class="field"><span class="lbl">¿A quién se lo das?</span>${libres.length ? seg("para", libres, F.para) : `<p class="hint">Ya van todos los demás.</p>`}</div>` : ""}
+        ${F.para ? `<div class="field">
+          <label for="f-vuelta">¿Qué partido te da ${esc(F.para)} a cambio?</label>
+          <select id="f-vuelta" data-f="vuelta">
+            <option value="">Aún no está claro: queda como deuda</option>
+            ${vueltas.map(m => opcion(m, F.vuelta)).join("")}
+          </select>
+          <p class="hint">${vueltas.length ? `Salen los partidos a los que va ${esc(F.para)} y tú no.` : `${esc(F.para)} no tiene ningún partido al que tú no vayas: quedará como deuda.`}</p>
+        </div>
+        <div class="field">
+          <label for="f-motivo">Motivo (opcional)</label>
+          <input id="f-motivo" data-f="motivo" type="text" maxlength="140" value="${esc(F.motivo)}" placeholder="Por ejemplo: boda de un amigo">
+        </div>` : ""}
+        ${resumenTxt}
+        ${F.error ? `<p class="err">${esc(F.error)}</p>` : ""}
+        <button class="btn wide" type="button" data-guardar${listo && !F.enviando ? "" : " disabled"}>${F.enviando ? "Guardando…" : "Guardar el cambio"}</button>
+      </div>`;
+  }
+  function repintarCambio(foco) {
+    sheet.innerHTML = F.tipo === "saldar" ? htmlSaldar() : htmlCambio();
+    const el = foco && sheet.querySelector(`[data-f="${foco}"]`);
+    if (el) el.focus();
+  }
+  async function guardarCambio() {
+    F.enviando = true; F.error = ""; repintarCambio();
+    try {
+      if (F.tipo === "saldar") await enviar({ accion: "saldar", id: F.id, vuelta: F.vuelta });
+      else await enviar({ accion: "crear", de: F.de, para: F.para, partido: F.partido, vuelta: F.vuelta || null, motivo: F.motivo });
+      F = null;
+      closeSheet();
+    } catch (e) {
+      F.enviando = false; F.error = e.message || "No se ha podido guardar."; repintarCambio();
+    }
+  }
+
+  // ---------- Formulario: saldar una deuda ----------
+  function abrirSaldar(id) {
+    const c = CAMBIOS.find(x => x.id === id);
+    if (!c) return;
+    F = { tipo: "saldar", id, c, vuelta: "", error: "", enviando: false };
+    abrirHoja(htmlSaldar());
+  }
+  function htmlSaldar() {
+    const c = F.c;
+    const vueltas = devolvibles(c.de, c.para, c.partido);
+    return `
+      <div class="grab"></div>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Deuda pendiente</div>
+          <h2 id="sheet-title">${esc(c.para)} le debe un partido a ${esc(c.de)}</h2>
+        </div>
+        <button class="close" type="button" data-close aria-label="Cerrar">${ICON.x}</button>
+      </div>
+      <div class="form">
+        <p class="hint">${esc(c.de)} le dio el partido contra ${esc(etiqueta(porId(c.partido)))}${c.motivo ? " (" + esc(c.motivo) + ")" : ""}.</p>
+        <div class="field">
+          <label for="f-vuelta">¿Con qué partido se salda?</label>
+          ${vueltas.length ? `<select id="f-vuelta" data-f="vuelta"><option value="">Elige el partido</option>${vueltas.map(m => opcion(m, F.vuelta)).join("")}</select>
+            <p class="hint">Salen los partidos a los que va ${esc(c.para)} y no ${esc(c.de)}. ${esc(c.de)} irá en su lugar.</p>`
+            : `<p class="hint">Ahora mismo no hay ningún partido al que vaya ${esc(c.para)} y no ${esc(c.de)}.</p>`}
+        </div>
+        ${F.error ? `<p class="err">${esc(F.error)}</p>` : ""}
+        <button class="btn wide" type="button" data-guardar${F.vuelta && !F.enviando ? "" : " disabled"}>${F.enviando ? "Guardando…" : "Saldar la deuda"}</button>
+      </div>`;
+  }
+
+  async function anularCambio(id) {
+    const c = CAMBIOS.find(x => x.id === id);
+    if (!c || !confirm(`¿Deshacer este cambio?\n\n${describe(c)}`)) return;
+    try { await enviar({ accion: "anular", id }); } catch (e) { alert(e.message); }
+  }
 
   function proximo() {
     const t = now();
@@ -556,7 +821,7 @@ a { color: var(--blue); }
         <div class="body">
           <div class="eyebrow">${COMP[m.comp]} · ${esc(m.ronda)}</div>
           <h3>${esc(m.rival)}</h3>
-          <div class="chips">${whoChips(m)}${m.nivel === 1 && !teorico(m) ? lvChip(m) : ""}${m.aviso ? `<span class="chip warn">${esc(m.aviso)}</span>` : ""}${teorico(m) ? `<span class="chip sand">${esc(m.nota || "Por confirmar")}</span>` : ""}</div>
+          <div class="chips">${whoChips(m)}${m.nivel === 1 && !teorico(m) ? lvChip(m) : ""}${m.aviso ? `<span class="chip warn">${esc(m.aviso)}</span>` : ""}${teorico(m) ? `<span class="chip sand">${esc(m.nota || "Por confirmar")}</span>` : ""}${(m.cambios || []).length ? '<span class="chip sand">Cambio</span>' : ""}</div>
           ${past ? "" : `<p class="sub">${sub.join(" · ")}</p>`}
         </div>
       </button>`;
@@ -700,7 +965,7 @@ a { color: var(--blue); }
       </div>
       ${T.historia ? `<div class="panel"><h2>Cómo fue aquel sorteo</h2><ul class="notes">${T.historia.map(h => `<li><b>${esc(h[0])}</b>${esc(h[1])}</li>`).join("")}</ul></div>` : ""}
       ${T.actual ? "" : `<div><p class="section-label">Partidos de ${T.nombre}</p><div class="list">${T.partidos.slice().reverse().map(m => miniCard(m, { past: true, season: temporada })).join("")}</div></div>`}
-      <p class="foot">${comps}. Pablo y Víctor pagan 1/3 cada uno; Jorge y Alberto, 1/6. LaLiga se reparte por niveles; Champions y Copa, por cuota total.</p>`;
+      <p class="foot">${comps}. Pablo y Víctor pagan 1/3 cada uno; Jorge y Alberto, 1/6. LaLiga se reparte por niveles; Champions y Copa, por cuota total.${T.actual && activos().length ? " Las cifras ya cuentan los cambios entre vosotros." : ""}</p>`;
   }
 
   // ---------- Añadir a la pantalla de inicio ----------
@@ -772,6 +1037,13 @@ a { color: var(--blue); }
       const linea = a ? (a.who ? (m.who.indexOf(a.who) >= 0 ? `Los tiene ${esc(a.who)}, que va.` : `Los tiene ${esc(a.who)} y se los da a ${esc(o(m.who))}.`) : "Antes: por decidir quién los tiene.") : "Primer partido de la temporada.";
       facts.push(`<div class="fact">${ICON.ticket}<div><strong>${d.sig ? "Después se los queda " + (d.who ? esc(d.who) : "por decidir") : "Último partido de la temporada"}</strong><small>${linea}${d.sig ? " " + esc(d.porque) : ""}</small></div></div>`);
     }
+    (actual ? m.cambios : []).forEach(c => {
+      const ida = c.partido === m.id;
+      const txt = ida ? `${c.para} va en lugar de ${c.de}` : `${c.de} va en lugar de ${c.para}`;
+      const sub = ida ? (c.vuelta ? `A cambio, ${c.de} va contra ${etiqueta(porId(c.vuelta))}.` : `${c.para} le debe un partido a ${c.de}.`)
+                      : `Devuelve el partido contra ${etiqueta(porId(c.partido))}.`;
+      facts.push(`<div class="fact">${ICON.swap}<div><strong>Cambio: ${esc(txt)}</strong><small>${esc(sub)}${c.motivo ? " " + esc(c.motivo) + "." : ""}</small></div></div>`);
+    });
     if (m.aviso || m.nota) facts.push(`<div class="fact">${ICON.alert}<div><strong>${esc(m.aviso || m.nota)}</strong>${m.aviso && m.nota ? `<small>${esc(m.nota)}</small>` : ""}</div></div>`);
     abrirHoja(`
       <div class="grab"></div>
@@ -782,7 +1054,8 @@ a { color: var(--blue); }
         </div>
         <button class="close" type="button" data-close aria-label="Cerrar">${ICON.x}</button>
       </div>
-      <div class="facts">${facts.join("")}</div>`);
+      <div class="facts">${facts.join("")}</div>
+      ${actual && !teorico(m) && futuro(m) && api === "ok" ? `<div class="form"><button class="btn light wide" type="button" data-cambiar="${m.id}">${ICON.swap} Cambiar este partido</button></div>` : ""}`);
   }
   function abrirHoja(html) {
     sheet.innerHTML = html;
@@ -802,7 +1075,7 @@ a { color: var(--blue); }
   }
 
   // ---------- Navegación ----------
-  const TABS = ["inicio", "calendario", "estadisticas"];
+  const TABS = ["inicio", "calendario", "estadisticas", "cambios"];
   function route() {
     const t = TABS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : "inicio";
     TABS.forEach(k => { document.getElementById("view-" + k).hidden = k !== t; });
@@ -811,11 +1084,24 @@ a { color: var(--blue); }
   }
   function renderAll() {
     S.partidos.forEach(m => delete m._t);
-    renderInicio(); renderCalendario(); renderEstadisticas();
+    renderInicio(); renderCalendario(); renderEstadisticas(); renderCambios();
   }
 
   document.addEventListener("click", e => {
     if (e.target.closest("[data-install]")) { instalar(); return; }
+    const k = e.target.closest("[data-cambiar],[data-saldar],[data-anular],[data-guardar],button[data-f]");
+    if (k) {
+      if (k.disabled) return;
+      if (k.hasAttribute("data-cambiar")) {
+        const m = k.dataset.cambiar && porId(k.dataset.cambiar);
+        abrirCambio(m ? { de: yo && m.who.indexOf(yo) >= 0 ? yo : (m.who.length === 1 ? m.who[0] : null), partido: m.id } : null);
+      }
+      else if (k.dataset.saldar) abrirSaldar(k.dataset.saldar);
+      else if (k.dataset.anular) anularCambio(k.dataset.anular);
+      else if (k.hasAttribute("data-guardar")) guardarCambio();
+      else if (F) { F[k.dataset.f] = F[k.dataset.f] === k.dataset.v ? "" : k.dataset.v; F.error = ""; repintarCambio(); }
+      return;
+    }
     const t = e.target.closest("[data-open],[data-close],[data-yo],[data-filtro],[data-temp],[data-jugados]");
     if (!t) { if (e.target === scrim) closeSheet(); return; }
     if (t.dataset.open) openSheet(t.dataset.open, t.dataset.season);
@@ -826,15 +1112,23 @@ a { color: var(--blue); }
     else if (t.hasAttribute("data-jugados")) { verJugados = !verJugados; renderCalendario(); }
   });
   scrim.addEventListener("click", closeSheet);
+  sheet.addEventListener("change", e => {
+    const f = e.target.dataset.f;
+    if (!F || !f || e.target.tagName !== "SELECT") return;
+    F[f] = e.target.value; F.error = ""; repintarCambio(f);
+  });
+  sheet.addEventListener("input", e => { if (F && e.target.dataset.f === "motivo") F.motivo = e.target.value; });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
   window.addEventListener("hashchange", route);
 
   // Las vistas dependen de la hora: se recalculan cada minuto y al volver a la pestaña.
   setInterval(renderAll, 60000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) renderAll(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) cargarCambios(); });
 
+  aplicar();
   renderAll();
   route();
+  cargarCambios();
 })();
 </script>
 </body>
