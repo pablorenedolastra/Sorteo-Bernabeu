@@ -139,7 +139,9 @@ Cuando alguien no puede ir a un partido y se lo da a otro, se apunta en la propi
 pestaña **Cambios**, con el botón **Cambiar partido** (o "Cambiar este partido" en la ficha de
 cada partido): quién no puede ir, a qué partido, a quién se lo da y qué partido le da el otro
 a cambio. Cualquiera puede apuntar un cambio entre otros dos, y los partidos pueden ser
-próximos o ya jugados (por ejemplo, uno pasado que se cambió por uno futuro). Si aún no
+próximos o ya jugados (por ejemplo, uno pasado que se cambió por uno futuro), y se puede dar
+un partido a quien ya va: entonces tiene las dos entradas (va con un invitado) y la web lo
+muestra como "×2". Si aún no
 está claro cuál, queda como **deuda** de quien recibe el partido con quien lo cede, sale en
 "Deudas pendientes" de la pestaña Cambios (con un aviso numérico en la barra de abajo) y se salda más tarde con **Saldar**, eligiendo el partido.
 

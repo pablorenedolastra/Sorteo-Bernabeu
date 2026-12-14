@@ -434,8 +434,11 @@ a { color: var(--blue); }
   const shortMonth = d => fmt(d, { month: "short" }).replace(".", "");
   const monthYear = d => cap(fmt(d, { month: "long", year: "numeric" }));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const y = list => list.length < 2 ? (list[0] || "") : list.slice(0, -1).join(", ") + " y " + list[list.length - 1];
-  const o = list => list.length < 2 ? (list[0] || "") : list.slice(0, -1).join(", ") + " o " + list[list.length - 1];
+  // Junta los repetidos: alguien puede tener las dos entradas de un partido (va con un invitado).
+  const unicos = list => list.filter((x, i) => list.indexOf(x) === i).map(x => list.filter(z => z === x).length > 1 ? x + " (con las 2 entradas)" : x);
+  const enumera = (list, conj) => { const u = unicos(list); return u.length < 2 ? (u[0] || "") : u.slice(0, -1).join(", ") + " " + conj + " " + u[u.length - 1]; };
+  const y = list => enumera(list, "y");
+  const o = list => enumera(list, "o");
   const sinAnio = s => s.replace(/\s\d{4}$/, "");
 
   const ICON = {
@@ -511,7 +514,7 @@ a { color: var(--blue); }
   const futuro = m => !jugado(m) && now() < tiempo(m).corte;
 
   function cambia(m, sale, entra, c) {
-    if (!m || m.who.indexOf(sale) < 0 || m.who.indexOf(entra) >= 0) return false;
+    if (!m || m.who.indexOf(sale) < 0) return false;
     m.who[m.who.indexOf(sale)] = entra;
     m.cambios.push(c);
     return true;
@@ -532,7 +535,7 @@ a { color: var(--blue); }
     PEOPLE.forEach(a => PEOPLE.forEach(b => { if (a !== b) pares[a + "|" + b] = 0; }));
     list.forEach(m => {
       m.who.forEach(p => { tot[p]++; (m.bloque === "LIGA" ? liga : euro)[p][m.nivel - 1]++; });
-      if (m.who.length === 2) { pares[m.who[0] + "|" + m.who[1]]++; pares[m.who[1] + "|" + m.who[0]]++; }
+      if (m.who.length === 2 && m.who[0] !== m.who[1]) { pares[m.who[0] + "|" + m.who[1]]++; pares[m.who[1] + "|" + m.who[0]]++; }
     });
     const T = PEOPLE.reduce((s, p) => s + tot[p], 0);
     const r1 = x => Math.round(x * 10) / 10;
@@ -613,8 +616,8 @@ a { color: var(--blue); }
   };
   // Partidos a los que va `p`, jugados o no (sin los teóricos).
   const misPartidos = p => REALES.filter(m => m.who.indexOf(p) >= 0);
-  // Partidos que `para` puede devolver a `de`: va `para` y no va `de`.
-  const devolvibles = (de, para, salvo) => REALES.filter(m => m.id !== salvo && m.who.indexOf(para) >= 0 && m.who.indexOf(de) < 0);
+  // Partidos que `para` puede devolver a `de`: todos a los que va `para` (aunque `de` también vaya: tendrá las dos entradas).
+  const devolvibles = (de, para, salvo) => REALES.filter(m => m.id !== salvo && m.who.indexOf(para) >= 0);
 
   function abrirCambio(pre) {
     F = Object.assign({ de: yo, partido: "", para: "", vuelta: "", motivo: "", error: "", enviando: false }, pre || {});
@@ -625,7 +628,8 @@ a { color: var(--blue); }
     // Si se abre desde un partido sin saber quién eres, el partido se guarda hasta que lo elijas.
     if (F.de && F.partido && !mios.some(m => m.id === F.partido)) F.partido = "";
     const p = F.de && F.partido && porId(F.partido);
-    const libres = p ? PEOPLE.filter(x => p.who.indexOf(x) < 0) : [];
+    // Se le puede dar a cualquiera, aunque ya vaya: tendrá las dos entradas.
+    const libres = p ? PEOPLE.filter(x => x !== F.de) : [];
     if (F.para && libres.indexOf(F.para) < 0) F.para = "";
     const vueltas = F.para ? devolvibles(F.de, F.para, F.partido) : [];
     if (F.vuelta && !vueltas.some(m => m.id === F.vuelta)) F.vuelta = "";
@@ -660,7 +664,7 @@ a { color: var(--blue); }
             <option value="">Aún no está claro: queda como deuda</option>
             ${opciones(vueltas, F.vuelta)}
           </select>
-          <p class="hint">${vueltas.length ? `Salen los partidos, jugados o no, a los que va ${esc(F.para)} y no ${esc(F.de)}.` : `${esc(F.para)} no tiene ningún partido al que no vaya ${esc(F.de)}: quedará como deuda.`}</p>
+          <p class="hint">${vueltas.length ? `Salen los partidos, jugados o no, a los que va ${esc(F.para)}.` : `${esc(F.para)} no tiene ningún otro partido: quedará como deuda.`}</p>
         </div>
         <div class="field">
           <label for="f-motivo">Motivo (opcional)</label>
@@ -712,8 +716,8 @@ a { color: var(--blue); }
         <div class="field">
           <label for="f-vuelta">¿Con qué partido se salda?</label>
           ${vueltas.length ? `<select id="f-vuelta" data-f="vuelta"><option value="">Elige el partido</option>${opciones(vueltas, F.vuelta)}</select>
-            <p class="hint">Salen los partidos, jugados o no, a los que va ${esc(c.para)} y no ${esc(c.de)}. ${esc(c.de)} irá en su lugar.</p>`
-            : `<p class="hint">Ahora mismo no hay ningún partido al que vaya ${esc(c.para)} y no ${esc(c.de)}.</p>`}
+            <p class="hint">Salen los partidos, jugados o no, a los que va ${esc(c.para)}. ${esc(c.de)} irá en su lugar.</p>`
+            : `<p class="hint">Ahora mismo ${esc(c.para)} no tiene ningún otro partido.</p>`}
         </div>
         ${F.error ? `<p class="err">${esc(F.error)}</p>` : ""}
         <button class="btn wide" type="button" data-guardar${F.vuelta && !F.enviando ? "" : " disabled"}>${F.enviando ? "Guardando…" : "Saldar la deuda"}</button>
@@ -774,7 +778,7 @@ a { color: var(--blue); }
   }
 
   const who = p => `<span class="chip${p === yo ? " me" : ""}">${esc(p)}</span>`;
-  const whoChips = m => m.who.map(who).join("") + (m.seats === 1 ? '<span class="chip ghost">Solo 1 entrada</span>' : "");
+  const whoChips = m => m.who.filter((p, i) => m.who.indexOf(p) === i).map(p => m.who.filter(z => z === p).length > 1 ? who(p).replace("</span>", " ×2</span>") : who(p)).join("") + (m.seats === 1 ? '<span class="chip ghost">Solo 1 entrada</span>' : "");
   const lvChip = m => teorico(m) && S.partidos.indexOf(m) >= 0
     ? `<span class="lv lv${m.nivel}">Nivel provisional</span>`
     : `<span class="lv lv${m.nivel}">${NIVEL[m.nivel]}</span>`;
@@ -1077,7 +1081,7 @@ a { color: var(--blue); }
     const actual = T.actual;
     const facts = [];
     facts.push(`<div class="fact">${ICON.clock}<div><strong>${cuando(m).replace(/<\/?b>/g, "")}</strong><small>${actual ? (jugado(m) ? "Jugado" : cuenta(m)) : esc(m.fecha)}</small></div></div>`);
-    facts.push(`<div class="fact">${ICON.users}<div><strong>Van ${esc(y(m.who))}</strong><small>${m.seats === 1 ? "Solo hay una entrada" : "Dos entradas"}</small></div></div>`);
+    facts.push(`<div class="fact">${ICON.users}<div><strong>${unicos(m.who).length > 1 ? "Van" : "Va"} ${esc(y(m.who))}</strong><small>${m.seats === 1 ? "Solo hay una entrada" : "Dos entradas"}</small></div></div>`);
     facts.push(`<div class="fact">${ICON.trophy}<div><strong>${teorico(m) && actual ? "Nivel provisional" : "Nivel " + m.nivel + " · " + NIVEL[m.nivel]}</strong><small>${COMP[m.comp]} · ${esc(m.ronda)}</small></div></div>`);
     if (actual && !teorico(m)) {
       const a = antes(m), d = tras(m);
